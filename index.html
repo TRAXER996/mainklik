@@ -3,130 +3,99 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#080b18">
-<title>CYBER MINER — IT Empire</title>
+<title>CYBER MINER 2.0 — IT Empire</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-:root{
---bg:#080b18;--panel:#11182b;--panel2:#17213a;
---cyan:#00f5ff;--purple:#a855f7;--green:#42ff9b;
---text:#f4f7ff;--muted:#8793ae;--border:rgba(0,245,255,.17)
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-input{user-select:text;-webkit-user-select:text}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#152344 0%,#080b18 60%);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.app{max-width:520px;margin:auto;padding:17px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--cyan)}
-.level{background:#17243c;border:1px solid var(--border);padding:8px 12px;border-radius:12px;font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px;min-width:0}
-.stat small{color:var(--muted);font-size:11px}
-.stat strong{display:block;font-size:21px;margin-top:7px;overflow-wrap:anywhere}
-.green{color:var(--green)}.cyan{color:var(--cyan)}.purple{color:var(--purple)}
-.panel{background:linear-gradient(145deg,#141d34,#0d1325);border:1px solid var(--border);border-radius:19px;padding:17px;margin-top:14px}
-.center{text-align:center}
-.server-area{position:relative;margin:15px auto 8px;width:210px;height:210px;display:grid;place-items:center}
-.server-glow{position:absolute;width:185px;height:185px;border-radius:50%;background:rgba(0,245,255,.09);box-shadow:0 0 45px rgba(0,245,255,.2);animation:pulse 2.5s infinite}
-.server{position:relative;width:145px;height:155px;border:2px solid var(--cyan);border-radius:16px;background:linear-gradient(145deg,#182b49,#080e20);box-shadow:0 0 25px rgba(0,245,255,.25),inset 0 0 20px #00f5ff15;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:15px;z-index:1;transition:transform .08s;touch-action:manipulation}
-.server:active{transform:scale(.94)}
-.server-line{height:24px;border:1px solid #00f5ff70;border-radius:5px;background:#00f5ff0b;display:flex;align-items:center;justify-content:space-between;padding:0 9px}
-.server-line i{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
-.server-line span{font-size:9px;color:var(--cyan)}
-.tap-hint{color:var(--muted);font-size:12px}
-.energy-bar,.progress{height:9px;background:#26314b;border-radius:20px;overflow:hidden;margin-top:9px}
-.energy-fill,.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .2s}
-.energy-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:12px}
-.float{position:fixed;pointer-events:none;z-index:100;color:var(--green);font-weight:bold;font-size:22px;text-shadow:0 0 12px var(--green);animation:floatUp .8s forwards}
-@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-85px) scale(1.4)}}
-@keyframes pulse{50%{transform:scale(1.08);opacity:.55}}
-@keyframes rackGlow{0%,100%{opacity:.65}50%{opacity:1}}
-@keyframes dataFlow{0%{background-position:0 0}100%{background-position:0 30px}}
-@keyframes roomPulse{0%,100%{box-shadow:inset 0 0 25px #00eaff0b}50%{box-shadow:inset 0 0 35px #00eaff22,0 0 18px #00eaff18}}
-.section-title{font-size:17px;font-weight:bold;margin:0 0 13px}
-.item{background:var(--panel2);border:1px solid #263653;border-radius:14px;padding:13px;margin-top:10px}
-.item-head{display:flex;justify-content:space-between;gap:8px}
-.item h3{margin:0 0 6px;font-size:14px}
-.item p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
-.item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-.btn{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(100deg,#00bcca,#5265ff);font-weight:bold;font-size:12px;color:white}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.secondary{background:#263653}
-.btn.purple-btn{background:linear-gradient(100deg,#8139dc,#bc48fa)}
-.reward{background:linear-gradient(135deg,#24204c,#152b4c);border:1px solid #7956cf;border-radius:15px;padding:15px;margin-bottom:12px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
-.day{background:#222d49;border-radius:9px;text-align:center;padding:9px 2px;font-size:10px;color:var(--muted)}
-.day.active{border:1px solid var(--cyan);color:var(--cyan)}
-.day.claimed{background:#164a43;color:var(--green)}
-.quest{background:var(--panel2);border-radius:13px;padding:13px;margin-top:10px}
-.quest p{font-size:12px;color:var(--muted)}
-.quest-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);background:#0e1527f5;border-top:1px solid var(--border);padding:10px 5px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:50}
-.nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 0}
-.nav button span{display:block;font-size:21px;margin-bottom:5px}
-.nav button.active{color:var(--cyan)}
+:root{--bg:#080b18;--panel:#11182b;--panel2:#17213a;--cyan:#00f5ff;--purple:#a855f7;--green:#42ff9b;--gold:#ffbf5b;--text:#f4f7ff;--muted:#8793ae;--border:#00f5ff30}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;touch-action:pan-y;overscroll-behavior:none}
+body{padding-bottom:100px;background:radial-gradient(ellipse at 50% 0%,#19284a,#080b18 65%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+input{user-select:text}
+.app{max-width:560px;margin:auto;padding:15px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}
+.level{background:#17243c;border:1px solid var(--border);padding:8px 11px;border-radius:12px;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat,.panel{background:linear-gradient(145deg,#141d34,#0d1325);border:1px solid var(--border);border-radius:16px;padding:14px}
+.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:21px;margin-top:6px;overflow-wrap:anywhere}
+.panel{margin-top:13px}.center{text-align:center}
+.cyan{color:var(--cyan)}.green{color:var(--green)}.purple{color:var(--purple)}.gold{color:var(--gold)}
+.section-title{font-size:16px;font-weight:bold;margin:0 0 12px}
+.badge{font-size:10px;background:#243d53;color:var(--cyan);padding:5px 8px;border-radius:7px;white-space:nowrap}
+.item,.quest,.farm-card,.research-card,.building-card,.achievement{background:var(--panel2);border:1px solid #263653;border-radius:13px;padding:12px;margin-top:10px}
+.item-head,.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item h3{margin:0 0 5px;font-size:14px}.item p,.muted{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.btn{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(100deg,#00aeba,#5265ff);font-weight:bold;font-size:11px;color:white}
+.btn.secondary{background:#293754}.btn.purple-btn{background:linear-gradient(100deg,#8139dc,#bc48fa)}
+.btn:disabled{opacity:.35}
+.progress,.energy-bar{height:8px;background:#26314b;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress-fill,.energy-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .25s}
 .page{display:none}.page.active{display:block}
-.hidden{display:none!important}
-.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:#0e1527f5;border-top:1px solid var(--border);padding:8px 3px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:50}
+.nav button{border:0;background:none;color:var(--muted);font-size:9px;padding:4px 0}
+.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:var(--cyan)}
+.server-area{position:relative;margin:15px auto 8px;width:210px;height:190px;display:grid;place-items:center}
+.server-glow{position:absolute;width:175px;height:175px;border-radius:50%;background:#00f5ff15;box-shadow:0 0 45px #00f5ff40;animation:pulse 2.5s infinite}
+.server{position:relative;width:140px;height:150px;border:2px solid var(--cyan);border-radius:15px;background:linear-gradient(145deg,#182b49,#080e20);box-shadow:0 0 25px #00f5ff55,inset 0 0 20px #00f5ff15;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px;z-index:1}
+.server:active{transform:scale(.94)}
+.server-line{height:23px;border:1px solid #00f5ff70;border-radius:5px;background:#00f5ff0b;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.server-line i,.rack-lights i{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:blink 1s infinite}
+.server-line span{font-size:8px;color:var(--cyan)}
+.tap-hint{font-size:11px;color:var(--muted)}
+.energy-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}
+.float{position:fixed;pointer-events:none;z-index:100;color:var(--green);font-weight:bold;font-size:20px;text-shadow:0 0 12px var(--green);animation:floatUp .8s forwards}
+@keyframes floatUp{to{opacity:0;transform:translateY(-80px) scale(1.3)}}
+@keyframes pulse{50%{transform:scale(1.1);opacity:.5}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{background-position:0 40px}}
+@keyframes roomPulse{50%{box-shadow:inset 0 0 35px #00eaff22,0 0 18px #00eaff18}}
+.farm-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.farm-stat{background:#101b32;border:1px solid #25415c;border-radius:11px;padding:11px;text-align:center}
+.farm-stat small{display:block;color:var(--muted);font-size:10px}.farm-stat b{display:block;color:var(--cyan);font-size:18px;margin-top:5px}
+.farm-room{position:relative;overflow:hidden;background:linear-gradient(180deg,#07101f,#101e37 70%,#17223a);border:1px solid #24506a;border-radius:14px;padding:13px;margin-top:10px;animation:roomPulse 4s infinite}
+.farm-room:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 24px,#00eaff18 25px)}
+.farm-room-title{position:relative;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:13px}
+.rack-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
+.rack{height:110px;border:1px solid #28617b;border-radius:7px;background:linear-gradient(90deg,#0b1425,#1b2b45,#0a1427);padding:7px 5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 12px #0008;animation:blink 3s infinite}
+.rack-top{display:flex;justify-content:space-between;font-size:14px}
+.rack-lights{display:flex;gap:3px}.rack-lights i{width:5px;height:5px}
+.rack-slots{display:flex;flex-direction:column;gap:5px}
+.rack-slot{height:11px;border:1px solid #315675;border-radius:2px;background:linear-gradient(90deg,#0b172b,#203b59);display:flex;align-items:center;justify-content:flex-end;padding:0 4px;gap:3px}
+.rack-slot b{width:16px;height:2px;background:var(--cyan);box-shadow:0 0 6px var(--cyan);animation:flow 1s linear infinite}
+.rack-slot i{width:4px;height:4px;border-radius:50%;background:var(--green);animation:blink .7s infinite}
+.rack-label{font-size:8px;color:var(--cyan);white-space:nowrap;overflow:hidden;text-align:center}
+.rack-count{font-size:9px;color:var(--green);text-align:center}
+.rack.gpu{border-color:#9860e9;box-shadow:0 0 12px #a855f744}
+.rack.quantum{border-color:#00eaff;box-shadow:0 0 15px #00eaff55}
+.rack.ai{border-color:#42ff9b;box-shadow:0 0 15px #42ff9b44}
+.rack.datacenter{border-color:#ffbf5b;box-shadow:0 0 18px #ffbf5b55}
+.room-empty{text-align:center;color:var(--muted);font-size:11px;padding:22px 5px;grid-column:1/-1}
+.farm-room.level-2{border-color:#9860e9}.farm-room.level-3{border-color:#00eaff;box-shadow:0 0 20px #00eaff22}.farm-room.level-4{border-color:#42ff9b}.farm-room.level-5{border-color:#ffbf5b}
+.farm-card-top{display:flex;gap:9px;align-items:center}.farm-icon{font-size:27px}.farm-card-info{flex:1}
+.farm-card-info b{font-size:13px}.farm-card-info p{margin:4px 0;color:var(--muted);font-size:10px}
+.farm-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.farm-card-actions .btn{padding:9px 3px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.day{background:#222d49;border-radius:8px;text-align:center;padding:8px 1px;font-size:9px;color:var(--muted)}
+.day.active{border:1px solid var(--cyan);color:var(--cyan)}.day.claimed{background:#164a43;color:var(--green)}
+.reward{background:linear-gradient(135deg,#24204c,#152b4c);border:1px solid #7956cf;border-radius:13px;padding:13px}
 .modal-bg{position:fixed;inset:0;background:#000b;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal{width:100%;max-width:380px;background:#151e35;border:1px solid var(--cyan);border-radius:20px;padding:20px;text-align:center}
-.modal h2{color:var(--cyan)}
-.close{float:right;background:none;border:0;font-size:20px}
-.badge{font-size:10px;background:#243d53;color:var(--cyan);padding:5px 8px;border-radius:7px}
-
-/* СЕРВЕРНАЯ ФЕРМА */
-.farm-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.farm-stat{background:#101b32;border:1px solid #25415c;border-radius:12px;padding:12px;text-align:center}
-.farm-stat small{display:block;color:var(--muted);font-size:10px}
-.farm-stat b{display:block;color:var(--cyan);font-size:18px;margin-top:6px}
-.farm-room{position:relative;overflow:hidden;background:linear-gradient(180deg,#07101f,#101e37 70%,#17223a);border:1px solid #24506a;border-radius:15px;padding:14px;margin-top:10px;animation:roomPulse 4s infinite}
-.farm-room:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0px,transparent 24px,#00eaff18 25px),linear-gradient(90deg,transparent,#00eaff0a,transparent)}
-.farm-room-title{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:13px}
-.farm-room-title span:last-child{color:var(--green);font-weight:bold}
-.rack-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
-.rack{position:relative;min-width:0;height:112px;border:1px solid #28617b;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#0b1425,#1b2b45 48%,#0a1427);padding:7px 5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 12px #0008,inset 0 0 12px #00eaff12;animation:rackGlow 3s infinite}
-.rack:after{content:"";position:absolute;bottom:-5px;left:-3px;right:-3px;height:5px;background:#253d5b;border-radius:2px}
-.rack-top{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-.rack-lights{display:flex;gap:3px}
-.rack-lights i{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-.rack-slots{display:flex;flex-direction:column;gap:5px}
-.rack-slot{height:12px;border:1px solid #315675;border-radius:2px;background:linear-gradient(90deg,#0b172b,#203b59);display:flex;align-items:center;justify-content:flex-end;padding:0 4px;gap:3px}
-.rack-slot i{width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 5px var(--cyan)}
-.rack-slot b{width:15px;height:2px;background:#00d9ff;box-shadow:0 0 5px #00d9ff}
-.rack-label{font-size:8px;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.rack-count{font-size:9px;color:var(--green);text-align:center}
-.rack.gpu{border-color:#9860e9;box-shadow:0 0 12px #a855f744,inset 0 0 12px #a855f722}
-.rack.quantum{border-color:#00eaff;box-shadow:0 0 15px #00eaff55,inset 0 0 15px #00eaff22}
-.rack.ai{border-color:#42ff9b;box-shadow:0 0 15px #42ff9b44,inset 0 0 15px #42ff9b22}
-.rack.datacenter{border-color:#ffbf5b;box-shadow:0 0 18px #ffbf5b55,inset 0 0 15px #ffbf5b22}
-.room-floor{position:relative;z-index:1;height:9px;margin-top:12px;border-radius:50%;background:linear-gradient(90deg,#101d31,#28617b,#101d31);box-shadow:0 3px 12px #00eaff33}
-.room-empty{text-align:center;color:var(--muted);font-size:11px;padding:22px 5px;grid-column:1/-1}
-.farm-room.level-2{border-color:#9860e9}
-.farm-room.level-3{border-color:#00eaff;box-shadow:0 0 20px #00eaff22}
-.farm-room.level-4{border-color:#42ff9b;box-shadow:0 0 25px #42ff9b22}
-.farm-room.level-5{border-color:#ffbf5b;box-shadow:0 0 30px #ffbf5b22}
-.farm-card{background:var(--panel2);border:1px solid #263653;border-radius:14px;padding:13px;margin-top:11px}
-.farm-card-top{display:flex;gap:10px;align-items:center}
-.farm-icon{font-size:28px;width:38px;text-align:center}
-.farm-card-info{flex:1;min-width:0}
-.farm-card-info b{font-size:13px}
-.farm-card-info p{margin-top:5px}
-.farm-card-stats{display:flex;justify-content:space-between;gap:5px;margin-top:12px;font-size:11px;color:var(--muted)}
-.farm-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.farm-card-actions .btn{padding:10px 5px}
-.farm-level{color:var(--purple);font-size:10px}
+.modal h2{color:var(--cyan)}.close{float:right;background:none;border:0;font-size:20px}
+.hidden{display:none!important}.notice{font-size:10px;color:var(--muted);line-height:1.5;margin-top:9px}
+.big-number{font-size:25px;font-weight:bold;color:var(--cyan)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
-
 <body>
 <div class="app">
 <header class="top">
-<div class="logo">CYBER<span>MINER</span></div>
+<div class="logo">CYBER<span>MINER</span> <small style="font-size:9px;color:var(--purple)">2.0</small></div>
 <div class="level">🏢 Офис <b id="level">1</b></div>
 </header>
 
@@ -137,7 +106,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#152344 0%,#0
 
 <section class="page active" id="mining">
 <div class="panel center">
-<div class="badge">● СИСТЕМА МАЙНИНГА АКТИВНА</div>
+<div class="badge">● CYBER CORE ONLINE</div>
 <div class="server-area" id="serverArea">
 <div class="server-glow"></div>
 <div class="server" id="server">
@@ -148,99 +117,138 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#152344 0%,#0
 </div>
 </div>
 <h2 class="cyan" id="tapValue">+1 монета</h2>
-<div class="tap-hint">Нажимай на сервер, чтобы добывать монеты</div>
+<div class="tap-hint">Нажимай на сервер для майнинга</div>
 <div class="energy-label"><span>⚡ Энергия</span><span id="energyText">100 / 100</span></div>
 <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
 </div>
 
 <div class="panel">
-<div class="section-title">🏢 Твоя IT-империя</div>
-<div class="item">
-<div class="item-head">
-<div><h3>Уровень офиса</h3><p>Развивай инфраструктуру своей компании</p></div>
-<span class="badge" id="officeBadge">LVL 1</span>
-</div>
+<div class="section-title">🏢 Развитие компании</div>
+<div class="row-between"><b>Уровень офиса</b><span class="badge" id="officeBadge">LVL 1</span></div>
 <div class="progress"><div class="progress-fill" id="officeProgress"></div></div>
-<p id="officeText" style="margin-top:8px">До следующего уровня</p>
-</div>
+<p class="notice" id="officeText">Опыт компании</p>
 </div>
 
 <div class="panel">
-<div class="section-title">🏭 Твоя серверная ферма</div>
+<div class="section-title">🏭 Серверная ферма</div>
 <div class="farm-summary">
-<div class="farm-stat"><small>🖥 Всего серверов</small><b id="farmTotal">0</b></div>
-<div class="farm-stat"><small>⚡ Доход фермы / сек</small><b id="farmIncome">0</b></div>
+<div class="farm-stat"><small>🖥 Серверов</small><b id="farmTotal">0</b></div>
+<div class="farm-stat"><small>⚡ Доход / сек</small><b id="farmIncome">0</b></div>
 </div>
 <div class="farm-room" id="farmRoom">
 <div class="farm-room-title"><span>◉ SERVER ROOM</span><span id="farmStatus">ОЖИДАНИЕ</span></div>
 <div class="rack-grid" id="rackGrid"></div>
-<div class="room-floor"></div>
 </div>
-<p class="notice">Покупай серверы во вкладке «Улучшения». Каждая стойка отображается в твоей серверной.</p>
+<p class="notice">Развивай инфраструктуру во вкладке «Империя».</p>
 </div>
 
 <div class="panel">
 <div class="section-title">🎁 Ежедневная награда</div>
 <div class="reward">
 <h3 id="dailyTitle">День 1 — Бонус за вход</h3>
-<p>Заходи 7 дней подряд и получай более ценные награды.</p>
+<p class="muted">Заходи 7 дней подряд и получай награды.</p>
 <div class="days" id="days"></div>
 <button class="btn" id="dailyBtn" onclick="claimDaily()">Забрать награду</button>
 </div>
 </div>
 </section>
 
-<section class="page" id="upgrades">
+<section class="page" id="empire">
 <div class="panel">
-<div class="section-title">🖥 Улучшения оборудования</div>
+<div class="section-title">🏢 Твоя IT-империя</div>
+<div class="grid2">
+<div class="farm-stat"><small>Уровень компании</small><b id="empireLevel">1</b></div>
+<div class="farm-stat"><small>Всего серверов</small><b id="empireServers">0</b></div>
+<div class="farm-stat"><small>Общий доход</small><b id="empireIncome">0</b></div>
+<div class="farm-stat"><small>Заработано всего</small><b id="empireEarned">0</b></div>
+</div>
+<div id="buildingList"></div>
+</div>
+<div class="panel">
+<div class="section-title">🖥️ Оборудование</div>
 <div id="upgradeList"></div>
 </div>
 <div class="panel">
-<div class="section-title">🏭 Строительство серверной фермы</div>
-<p class="notice">Покупай новые вычислительные мощности и увеличивай прибыль каждую секунду.</p>
+<div class="section-title">🏭 Строительство серверной</div>
+<p class="notice">Каждый сервер приносит постоянный доход.</p>
 <div id="farmShop"></div>
 </div>
 </section>
 
-<section class="page" id="quests">
+<section class="page" id="research">
 <div class="panel">
-<div class="section-title">🎯 Квесты</div>
-<div id="questList"></div>
+<div class="section-title">🧬 Лаборатория исследований</div>
+<p class="muted">Открывай технологии и усиливай свою компанию.</p>
+<div class="farm-stat" style="margin-top:12px"><small>Научные очки</small><b id="sciencePoints">0</b></div>
+<div id="researchList"></div>
+</div>
+<div class="panel">
+<div class="section-title">⚡ Активные технологии</div>
+<div id="activeResearch" class="muted">Пока нет открытых технологий.</div>
 </div>
 </section>
 
-<section class="page" id="friends">
+<section class="page" id="tasks">
 <div class="panel">
-<div class="section-title">👥 Реферальная программа</div>
+<div class="section-title">🎯 Контракты и квесты</div>
+<div id="questList"></div>
+</div>
+<div class="panel">
+<div class="section-title">🏆 Достижения</div>
+<div id="achievementList"></div>
+</div>
+<div class="panel">
+<div class="section-title">📅 Ежедневные задания</div>
+<div id="dailyMissions"></div>
+</div>
+</section>
+
+<section class="page" id="more">
+<div class="panel">
+<div class="section-title">👥 Приглашение друзей</div>
 <div class="reward">
 <h3>Приглашай друзей!</h3>
-<p>Получи 500 монет за каждого приглашённого друга.</p>
+<p class="muted">Реферальные награды будут начисляться после подключения серверной проверки приглашений.</p>
 <h2 class="cyan">+500 🪙</h2>
 <button class="btn" onclick="invite()">Пригласить друга ↗</button>
-<p class="notice" id="refInfo">Твоя реферальная ссылка будет создана автоматически.</p>
+<p class="notice" id="refInfo">Ссылка будет создана после настройки Telegram-бота.</p>
 </div>
-<div class="item"><h3>👥 Приглашено друзей</h3><strong class="cyan" id="refCount">0</strong></div>
+<div class="item"><b>👥 Приглашено друзей</b><div class="big-number" id="refCount">0</div></div>
 </div>
 <div class="panel">
-<div class="section-title">⭐ Магазин</div>
+<div class="section-title">⭐ Магазин улучшений</div>
 <div id="shopList"></div>
-<p class="notice">Для настоящей оплаты Telegram Stars необходимо подключить сервер.</p>
+<p class="notice">Сейчас магазин работает в демонстрационном режиме. Реальные покупки требуют Telegram Stars и серверной проверки.</p>
+</div>
+<div class="panel">
+<div class="section-title">🏅 Рейтинг корпораций</div>
+<div class="item">
+<b>Твой локальный результат</b>
+<p>Рейтинг пока отображает только данные этого устройства. Для глобального рейтинга потребуется сервер.</p>
+<div class="big-number" id="localScore">0</div>
+</div>
+</div>
+<div class="panel">
+<div class="section-title">💾 Сохранение</div>
+<p class="muted">Твой прогресс сохраняется на этом устройстве. Для синхронизации между устройствами понадобится аккаунт и сервер.</p>
+<button class="btn secondary" onclick="save();popup('Сохранено','Прогресс сохранён на устройстве.')">Сохранить сейчас</button>
 </div>
 </section>
 </div>
 
 <nav class="nav">
 <button class="active" onclick="showPage('mining',this)"><span>⛏️</span>Майнинг</button>
-<button onclick="showPage('upgrades',this)"><span>🖥️</span>Улучшения</button>
-<button onclick="showPage('quests',this)"><span>🎯</span>Квесты</button>
-<button onclick="showPage('friends',this)"><span>👥</span>Друзья</button>
+<button onclick="showPage('empire',this)"><span>🏢</span>Империя</button>
+<button onclick="showPage('research',this)"><span>🧬</span>Наука</button>
+<button onclick="showPage('tasks',this)"><span>🎯</span>Задания</button>
+<button onclick="showPage('more',this)"><span>☰</span>Ещё</button>
 </nav>
 
 <div class="modal-bg hidden" id="modal">
 <div class="modal">
 <button class="close" onclick="closeModal()">✕</button>
 <h2 id="modalTitle">Награда!</h2>
-<div style="font-size:45px">🎁</div>
+<div style="font-size:42px">🎁</div>
 <p id="modalText"></p>
 <button class="btn" onclick="closeModal()">Отлично!</button>
 </div>
@@ -248,24 +256,21 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#152344 0%,#0
 
 <script>
 const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();tg.setHeaderColor('#080b18');tg.setBackgroundColor('#080b18')}
-
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080b18');tg.setBackgroundColor('#080b18')}catch(e){}}
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
-
 const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
 
 const defaultState={
-coins:0,energy:100,maxEnergy:100,level:1,clicks:0,
-upgradesBought:0,income:0,dailyStreak:0,lastDaily:'',
-claimedQuests:[],upgrades:[0,0,0],refCount:0,
-boostUntil:0,autoUntil:0,lastSave:Date.now(),
-farm:[
-{count:0,level:1},{count:0,level:1},{count:0,level:1},
-{count:0,level:1},{count:0,level:1}
-]
+coins:0,energy:100,maxEnergy:100,level:1,clicks:0,upgradesBought:0,
+income:0,dailyStreak:0,lastDaily:'',claimedQuests:[],upgrades:[0,0,0],
+refCount:0,boostUntil:0,autoUntil:0,lastSave:Date.now(),earnedTotal:0,
+officeXP:0,science:0,research:{},buildings:{office:0,lab:0,warehouse:0},
+farm:[{count:0,level:1},{count:0,level:1},{count:0,level:1},{count:0,level:1},{count:0,level:1}],
+claimedAchievements:[],claimedMissions:[],missionDate:''
 };
 
 let saved={};
@@ -273,22 +278,25 @@ try{saved=JSON.parse(localStorage.getItem('cyberMinerSave')||'{}')}catch(e){}
 let state={...defaultState,...saved};
 state.upgrades=Array.isArray(state.upgrades)?state.upgrades:[0,0,0];
 state.claimedQuests=Array.isArray(state.claimedQuests)?state.claimedQuests:[];
-state.farm=Array.isArray(state.farm)?state.farm:defaultState.farm.map(x=>({...x}));
+state.claimedAchievements=Array.isArray(state.claimedAchievements)?state.claimedAchievements:[];
+state.claimedMissions=Array.isArray(state.claimedMissions)?state.claimedMissions:[];
+state.research=state.research&&typeof state.research==='object'?state.research:{};
+state.buildings={...defaultState.buildings,...(state.buildings||{})};
 state.farm=defaultState.farm.map((x,i)=>({
-count:Math.max(0,Number(state.farm[i]?.count)||0),
-level:Math.max(1,Number(state.farm[i]?.level)||1)
+count:Math.max(0,Number(saved.farm?.[i]?.count)||0),
+level:Math.max(1,Number(saved.farm?.[i]?.level)||1)
 }));
-
-let earnedTotal=Number(state.earnedTotal||0);
-let lastTick=Date.now();
-let lastSave=Date.now();
+state.energy=Math.min(Number(state.maxEnergy)||100,Math.max(0,Number(state.energy)||0));
+state.maxEnergy=Math.max(100,Number(state.maxEnergy)||100);
+state.officeXP=Math.max(0,Number(state.officeXP)||0);
+let earnedTotal=Math.max(0,Number(state.earnedTotal)||0);
+let lastTick=Date.now(),lastSave=Date.now(),lastRender=0;
 
 const upgradeData=[
 {name:'🎮 Видеокарты RTX',desc:'Мощные GPU для ускоренного майнинга.',base:100,income:2},
 {name:'🗄 Серверные стойки',desc:'Масштабируй вычислительную мощность.',base:500,income:12},
 {name:'🤖 ИИ-алгоритмы',desc:'Умные алгоритмы для максимальной прибыли.',base:2000,income:60}
 ];
-
 const farmData=[
 {name:'Базовый сервер',icon:'🖥️',desc:'Начальная вычислительная мощность.',base:500,income:5,style:'basic'},
 {name:'GPU-сервер',icon:'🎮',desc:'Мощный сервер для обработки данных.',base:2500,income:25,style:'gpu'},
@@ -296,372 +304,355 @@ const farmData=[
 {name:'AI-сервер',icon:'🤖',desc:'Искусственный интеллект работает на тебя.',base:40000,income:400,style:'ai'},
 {name:'Дата-центр',icon:'🏢',desc:'Крупная инфраструктура IT-империи.',base:150000,income:1500,style:'datacenter'}
 ];
-
+const buildings=[
+{id:'office',name:'🏢 Корпоративный офис',desc:'Повышает опыт компании за развитие.',base:5000},
+{id:'lab',name:'🔬 Научная лаборатория',desc:'Дополнительные научные очки за время.',base:12000},
+{id:'warehouse',name:'📦 Технический склад',desc:'Увеличивает максимальную энергию.',base:8000}
+];
+const researchData=[
+{id:'efficiency',name:'⚡ Энергоэффективность',desc:'+10% к доходу майнинга за уровень.',base:100,bonus:'income'},
+{id:'gpu',name:'🎮 GPU-оптимизация',desc:'+15% к доходу оборудования за уровень.',base:250,bonus:'gpu'},
+{id:'battery',name:'🔋 Сверхбатареи',desc:'+20 к максимальной энергии за уровень.',base:150,bonus:'energy'},
+{id:'automation',name:'🤖 Автоматизация',desc:'Увеличивает скорость автоматического майнинга.',base:400,bonus:'auto'}
+];
 const questData=[
 {id:'clicks',name:'Сделать 100 кликов',goal:100,reward:200,field:'clicks'},
 {id:'upgrades',name:'Купить 3 улучшения',goal:3,reward:500,field:'upgradesBought'},
-{id:'earn',name:'Заработать 1000 монет',goal:1000,reward:300,field:'earned'}
+{id:'earn',name:'Заработать 1000 монет',goal:1000,reward:300,field:'earnedTotal'},
+{id:'servers',name:'Построить 5 серверов',goal:5,reward:700,field:'servers'},
+{id:'research',name:'Открыть 2 технологии',goal:2,reward:800,field:'research'}
+];
+const achievements=[
+{id:'first',name:'Первый шаг',desc:'Заработать 100 монет',goal:100,reward:100,type:'earned'},
+{id:'miner',name:'Майнер',desc:'Сделать 500 кликов',goal:500,reward:500,type:'clicks'},
+{id:'rich',name:'Богатая компания',desc:'Заработать 10000 монет',goal:10000,reward:1000,type:'earned'},
+{id:'servers',name:'Серверный магнат',desc:'Построить 10 серверов',goal:10,reward:1500,type:'servers'},
+{id:'scientist',name:'Учёный',desc:'Открыть 3 технологии',goal:3,reward:1200,type:'research'}
+];
+const missions=[
+{id:'tap',name:'Нажми на сервер 25 раз',goal:25,reward:150},
+{id:'income',name:'Заработай 500 монет',goal:500,reward:250},
+{id:'buy',name:'Купи одно улучшение',goal:1,reward:200}
+];
+const shopItems=[
+{id:'boost',name:'⚡ Ускорение x2',desc:'Удваивает доход на 24 часа.',price:50},
+{id:'auto',name:'🤖 Автоматический майнинг',desc:'Автоматический майнинг на 24 часа.',price:100}
 ];
 
+function number(n){return Math.floor(n||0).toLocaleString('ru-RU')}
 function save(){
-state.lastSave=Date.now();
-state.earnedTotal=earnedTotal;
+state.lastSave=Date.now();state.earnedTotal=earnedTotal;
 try{localStorage.setItem('cyberMinerSave',JSON.stringify(state))}catch(e){}
 }
-function number(n){return Math.floor(n).toLocaleString('ru-RU')}
-function getMultiplier(){return Date.now()<state.boostUntil?2:1}
+function popup(title,text){
+$('modalTitle').textContent=title;$('modalText').textContent=text;$('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function addCoins(n){
+if(!Number.isFinite(n)||n<=0)return;
+state.coins+=n;earnedTotal+=n;
+state.officeXP+=n*.1;
+}
+function getMultiplier(){
+let m=Date.now()<state.boostUntil?2:1;
+m*=1+(state.research.efficiency||0)*.1;
+return m;
+}
 function getUpgradeIncome(){
-return upgradeData.reduce((sum,u,i)=>sum+u.income*(state.upgrades[i]||0),0);
+let base=upgradeData.reduce((s,u,i)=>s+u.income*(state.upgrades[i]||0),0);
+return base*(1+(state.research.gpu||0)*.15);
 }
 function getFarmIncome(){
-return farmData.reduce((sum,u,i)=>{
-const f=state.farm[i];
-return sum+u.income*f.count*f.level;
-},0);
+return farmData.reduce((s,u,i)=>s+u.income*state.farm[i].count*state.farm[i].level,0);
 }
-function getIncome(){return getUpgradeIncome()+getFarmIncome()}
-function getFarmTotal(){return state.farm.reduce((sum,f)=>sum+f.count,0)}
-
+function getIncome(){return (getUpgradeIncome()+getFarmIncome())*getMultiplier()}
+function getFarmTotal(){return state.farm.reduce((s,f)=>s+f.count,0)}
+function researchCount(){return Object.values(state.research).reduce((s,n)=>s+(Number(n)||0),0)}
+function officeLevel(){return Math.min(100,1+Math.floor(Math.sqrt(state.officeXP/1000)))}
+function xpForNext(){let l=officeLevel();return l>=100?0:(l*l)*1000}
+function getBuildingCost(id){
+let b=buildings.find(x=>x.id===id);return Math.floor(b.base*Math.pow(1.7,state.buildings[id]||0));
+}
+function getScienceRate(){return (state.buildings.lab||0)*.02}
 function showPage(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 $(id).classList.add('active');
 document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-render();
+btn.classList.add('active');render();
 }
-function addCoins(amount){
-if(!Number.isFinite(amount)||amount<=0)return;
-state.coins+=amount;
-earnedTotal+=amount;
-}
-function floatText(x,y,text){
-const el=document.createElement('div');
-el.className='float';el.textContent=text;
-el.style.left=x+'px';el.style.top=y+'px';
-document.body.appendChild(el);
+function floatText(x,y,t){
+const el=document.createElement('div');el.className='float';el.textContent=t;
+el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);
 setTimeout(()=>el.remove(),850);
 }
-
-// РУЧНОЙ МАЙНИНГ
 $('server').addEventListener('pointerdown',e=>{
 if(state.energy<1){tg?.HapticFeedback?.notificationOccurred('warning');return}
 state.energy=Math.max(0,state.energy-1);
-const gain=getMultiplier();
-addCoins(gain);
-state.clicks++;
-floatText(e.clientX,e.clientY,'+'+gain);
-tg?.HapticFeedback?.impactOccurred('light');
-update();
+let gain=getMultiplier();addCoins(gain);state.clicks++;
+floatText(e.clientX,e.clientY,'+'+number(gain));
+tg?.HapticFeedback?.impactOccurred('light');update();save();
 });
 
-// ОБЫЧНЫЕ УЛУЧШЕНИЯ
-function buyUpgrade(index){
-const u=upgradeData[index];
-const cost=Math.floor(u.base*Math.pow(1.65,state.upgrades[index]));
+function buyUpgrade(i){
+let u=upgradeData[i],cost=Math.floor(u.base*Math.pow(1.65,state.upgrades[i]));
 if(state.coins<cost)return;
-state.coins-=cost;
-state.upgrades[index]++;
-state.upgradesBought++;
-tg?.HapticFeedback?.notificationOccurred('success');
-render();save();
+state.coins-=cost;state.upgrades[i]++;state.upgradesBought++;
+tg?.HapticFeedback?.notificationOccurred('success');render();save();
 }
 function renderUpgrades(){
 $('upgradeList').innerHTML=upgradeData.map((u,i)=>{
-const count=state.upgrades[i];
-const cost=Math.floor(u.base*Math.pow(1.65,count));
-return `<div class="item">
-<div class="item-head"><div><h3>${u.name}</h3><p>${u.desc}</p></div><span class="badge">x${count}</span></div>
-<div class="item-bottom"><div><b class="green">+${u.income}/сек</b><p>Стоимость: ${number(cost)} 🪙</p></div>
-<button class="btn" ${state.coins<cost?'disabled':''} onclick="buyUpgrade(${i})">Купить</button></div>
-</div>`;
+let count=state.upgrades[i],cost=Math.floor(u.base*Math.pow(1.65,count));
+return `<div class="item"><div class="item-head"><div><h3>${u.name}</h3><p>${u.desc}</p></div><span class="badge">x${count}</span></div>
+<div class="item-bottom"><div><b class="green">+${u.income}/сек</b><p class="muted">Стоимость: ${number(cost)} 🪙</p></div>
+<button class="btn" ${state.coins<cost?'disabled':''} onclick="buyUpgrade(${i})">Купить</button></div></div>`;
 }).join('');
 }
 
-// СЕРВЕРНАЯ ФЕРМА
-function farmBuyCost(i){
-return Math.floor(farmData[i].base*Math.pow(1.55,state.farm[i].count));
-}
-function farmUpgradeCost(i){
-const f=state.farm[i];
-return Math.floor(farmData[i].base*0.8*Math.pow(f.level,1.8)*Math.max(1,f.count));
-}
+function farmBuyCost(i){return Math.floor(farmData[i].base*Math.pow(1.55,state.farm[i].count))}
+function farmUpgradeCost(i){let f=state.farm[i];return Math.floor(farmData[i].base*.8*Math.pow(f.level,1.8)*Math.max(1,f.count))}
 function buyFarmServer(i){
-const cost=farmBuyCost(i);
-if(state.coins<cost)return;
-state.coins-=cost;
-state.farm[i].count++;
+let cost=farmBuyCost(i);if(state.coins<cost)return;
+state.coins-=cost;state.farm[i].count++;
 tg?.HapticFeedback?.notificationOccurred('success');
-popup('Сервер куплен!',farmData[i].name+' добавлен в твою ферму. Доход увеличен!');
+popup('Сервер построен!',farmData[i].name+' добавлен в твою инфраструктуру.');
 render();save();
 }
 function upgradeFarmServer(i){
-const f=state.farm[i];
-const cost=farmUpgradeCost(i);
+let f=state.farm[i],cost=farmUpgradeCost(i);
 if(f.count<1||state.coins<cost)return;
-state.coins-=cost;
-f.level++;
-tg?.HapticFeedback?.notificationOccurred('success');
-popup('Сервер улучшен!','Уровень '+farmData[i].name+' теперь '+f.level+'. Доход от всех таких серверов увеличен!');
-render();save();
+state.coins-=cost;f.level++;render();save();
+popup('Сервер улучшен!','Новый уровень: '+f.level);
 }
-
-// ВИЗУАЛЬНАЯ СЕРВЕРНАЯ КОМНАТА
 function renderServerRoom(){
-const total=getFarmTotal();
-const room=$('farmRoom');
-room.className='farm-room';
-
-let roomLevel=1;
-if(total>=3)roomLevel=2;
-if(total>=6)roomLevel=3;
-if(total>=10)roomLevel=4;
-if(total>=15)roomLevel=5;
-room.classList.add('level-'+roomLevel);
-
-const rackGrid=$('rackGrid');
-if(total===0){
-rackGrid.innerHTML='<div class="room-empty">🔒 Серверная пока пуста.<br>Купи первый сервер, чтобы запустить дата-центр.</div>';
-return;
-}
-
+let total=getFarmTotal(),room=$('farmRoom'),lvl=1;
+if(total>=3)lvl=2;if(total>=6)lvl=3;if(total>=10)lvl=4;if(total>=15)lvl=5;
+room.className='farm-room level-'+lvl;
+if(!total){$('rackGrid').innerHTML='<div class="room-empty">🔒 Серверная пуста.<br>Купи первый сервер.</div>';return}
 let racks=[];
-farmData.forEach((u,i)=>{
-const f=state.farm[i];
-for(let n=0;n<f.count;n++){
-racks.push({
-icon:u.icon,
-name:u.name,
-style:u.style,
-level:f.level,
-index:n+1
-});
+farmData.forEach((u,i)=>{for(let n=0;n<state.farm[i].count;n++)racks.push({u,f:state.farm[i]})});
+$('rackGrid').innerHTML=racks.slice(0,12).map((r,i)=>`
+<div class="rack ${r.u.style}" style="animation-delay:${i*.12}s">
+<div class="rack-top"><span>${r.u.icon}</span><span class="rack-lights"><i></i><i></i><i></i></span></div>
+<div class="rack-slots"><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div></div>
+<div class="rack-label">${r.u.name}</div><div class="rack-count">LVL ${r.f.level}</div></div>`).join('')+
+(total>12?`<div class="room-empty">+ ещё ${number(total-12)} серверов</div>`:'');
 }
-});
-
-const visible=racks.slice(0,12);
-rackGrid.innerHTML=visible.map((r,i)=>`
-<div class="rack ${r.style}" style="animation-delay:${(i%6)*.2}s">
-<div class="rack-top">
-<span>${r.icon}</span>
-<span class="rack-lights"><i></i><i></i><i></i></span>
-</div>
-<div class="rack-slots">
-<div class="rack-slot"><b></b><i></i></div>
-<div class="rack-slot"><b></b><i></i></div>
-<div class="rack-slot"><b></b><i></i></div>
-<div class="rack-slot"><b></b><i></i></div>
-</div>
-<div class="rack-label">${r.name}</div>
-<div class="rack-count">LVL ${r.level}</div>
-</div>
-`).join('');
-
-if(total>12){
-rackGrid.innerHTML+=`<div class="room-empty">+ ещё ${number(total-12)} серверов в инфраструктуре</div>`;
-}
-}
-
 function renderFarm(){
 $('farmTotal').textContent=number(getFarmTotal());
 $('farmIncome').textContent=number(getFarmIncome());
-$('farmStatus').textContent=getFarmTotal()>0?'● ONLINE':'○ ОЖИДАНИЕ';
-
+$('farmStatus').textContent=totalStatus();
 renderServerRoom();
-
 $('farmShop').innerHTML=farmData.map((u,i)=>{
-const f=state.farm[i];
-const buyCost=farmBuyCost(i);
-const upgradeCost=farmUpgradeCost(i);
-const income=u.income*f.count*f.level;
-return `<div class="farm-card">
-<div class="farm-card-top">
-<div class="farm-icon">${u.icon}</div>
-<div class="farm-card-info">
-<b>${u.name}</b>
-<p>${u.desc}</p>
-<span class="farm-level">УРОВЕНЬ ${f.level}</span>
-</div>
-<span class="badge">x${f.count}</span>
-</div>
-<div class="farm-card-stats">
-<span>Доход: <b class="green">+${number(income)}/сек</b></span>
-<span>Один сервер: +${number(u.income*f.level)}/сек</span>
-</div>
-<div class="farm-card-actions">
-<button class="btn" ${state.coins<buyCost?'disabled':''} onclick="buyFarmServer(${i})">Купить · ${number(buyCost)} 🪙</button>
-<button class="btn secondary" ${f.count<1||state.coins<upgradeCost?'disabled':''} onclick="upgradeFarmServer(${i})">Улучшить · ${number(upgradeCost)} 🪙</button>
-</div>
-</div>`;
+let f=state.farm[i],bc=farmBuyCost(i),uc=farmUpgradeCost(i);
+return `<div class="farm-card"><div class="farm-card-top"><div class="farm-icon">${u.icon}</div>
+<div class="farm-card-info"><b>${u.name}</b><p>${u.desc}</p><span class="purple">УРОВЕНЬ ${f.level}</span></div><span class="badge">x${f.count}</span></div>
+<div class="item-bottom"><span class="muted">Доход: <b class="green">+${number(u.income*f.count*f.level)}/сек</b></span></div>
+<div class="farm-card-actions"><button class="btn" ${state.coins<bc?'disabled':''} onclick="buyFarmServer(${i})">Купить · ${number(bc)}</button>
+<button class="btn secondary" ${f.count<1||state.coins<uc?'disabled':''} onclick="upgradeFarmServer(${i})">Улучшить · ${number(uc)}</button></div></div>`;
 }).join('');
 }
+function totalStatus(){return getFarmTotal()>0?'● ONLINE':'○ ОЖИДАНИЕ'}
 
-// КВЕСТЫ
+function renderBuildings(){
+$('buildingList').innerHTML=buildings.map(b=>{
+let count=state.buildings[b.id]||0,cost=getBuildingCost(b.id);
+return `<div class="building-card"><div class="row-between"><b>${b.name}</b><span class="badge">x${count}</span></div>
+<p class="muted">${b.desc}</p><div class="item-bottom"><span class="muted">Цена: ${number(cost)} 🪙</span>
+<button class="btn" ${state.coins<cost?'disabled':''} onclick="buyBuilding('${b.id}')">Построить</button></div></div>`;
+}).join('');
+}
+function buyBuilding(id){
+let b=buildings.find(x=>x.id===id),cost=getBuildingCost(id);
+if(!b||state.coins<cost)return;
+state.coins-=cost;state.buildings[id]++;
+if(id==='warehouse')state.maxEnergy+=20;
+popup('Здание построено!',b.name+' добавлено в империю.');
+render();save();
+}
+
+function researchCost(r){return Math.floor(r.base*Math.pow(2.1,state.research[r.id]||0))}
+function buyResearch(id){
+let r=researchData.find(x=>x.id===id),cost=researchCost(r);
+if(!r||state.science<cost)return;
+state.science-=cost;state.research[id]=(state.research[id]||0)+1;
+if(id==='battery')state.maxEnergy+=20;
+popup('Исследование завершено!',r.name+' улучшено.');
+render();save();
+}
+function renderResearch(){
+$('sciencePoints').textContent=number(state.science);
+$('researchList').innerHTML=researchData.map(r=>{
+let n=state.research[r.id]||0,cost=researchCost(r);
+return `<div class="research-card"><div class="row-between"><b>${r.name}</b><span class="badge">LVL ${n}</span></div>
+<p class="muted">${r.desc}</p><div class="item-bottom"><span class="purple">🧬 ${number(cost)} очков</span>
+<button class="btn purple-btn" ${state.science<cost?'disabled':''} onclick="buyResearch('${r.id}')">Изучить</button></div></div>`;
+}).join('');
+$('activeResearch').innerHTML=researchData.filter(r=>state.research[r.id]).map(r=>`<p>✓ ${r.name}: уровень ${state.research[r.id]}</p>`).join('')||'Пока нет открытых технологий.';
+}
+
+function questProgress(q){
+if(q.id==='servers')return getFarmTotal();
+if(q.id==='research')return researchCount();
+return q.field==='earnedTotal'?earnedTotal:state[q.field]||0;
+}
 function renderQuests(){
 $('questList').innerHTML=questData.map(q=>{
-let progress=q.id==='earn'?earnedTotal:state[q.field]||0;
-progress=Math.min(progress,q.goal);
-const done=progress>=q.goal;
-const claimed=state.claimedQuests.includes(q.id);
-return `<div class="quest">
-<div class="quest-row"><b>${q.name}</b><span class="badge">${claimed?'ГОТОВО':'+'+q.reward+' 🪙'}</span></div>
-<p>${number(progress)} / ${number(q.goal)}</p>
-<div class="progress"><div class="progress-fill" style="width:${progress/q.goal*100}%"></div></div>
-<div class="item-bottom"><span class="notice">${done?'Задание выполнено':'Выполняй задание'}</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimQuest('${q.id}')">${claimed?'Получено':'Забрать'}</button></div>
-</div>`;
+let p=Math.min(q.goal,questProgress(q)),done=p>=q.goal,claimed=state.claimedQuests.includes(q.id);
+return `<div class="quest"><div class="row-between"><b>${q.name}</b><span class="badge">${claimed?'ГОТОВО':'+'+q.reward+' 🪙'}</span></div>
+<p class="muted">${number(p)} / ${number(q.goal)}</p><div class="progress"><div class="progress-fill" style="width:${p/q.goal*100}%"></div></div>
+<div class="item-bottom"><span class="muted">${done?'Задание выполнено':'Выполняй задание'}</span>
+<button class="btn" ${!done||claimed?'disabled':''} onclick="claimQuest('${q.id}')">${claimed?'Получено':'Забрать'}</button></div></div>`;
 }).join('');
 }
 function claimQuest(id){
-const q=questData.find(x=>x.id===id);
-if(!q||state.claimedQuests.includes(id))return;
-const progress=id==='earn'?earnedTotal:state[q.field]||0;
-if(progress<q.goal)return;
-state.claimedQuests.push(id);
-addCoins(q.reward);
-popup('Квест выполнен!','Ты получил '+q.reward+' монет!');
+let q=questData.find(x=>x.id===id);
+if(!q||state.claimedQuests.includes(id)||questProgress(q)<q.goal)return;
+state.claimedQuests.push(id);addCoins(q.reward);
+popup('Квест выполнен!','Получено '+q.reward+' монет.');render();save();
+}
+function achievementProgress(a){
+if(a.type==='earned')return earnedTotal;
+if(a.type==='clicks')return state.clicks;
+if(a.type==='servers')return getFarmTotal();
+if(a.type==='research')return researchCount();
+return 0;
+}
+function renderAchievements(){
+$('achievementList').innerHTML=achievements.map(a=>{
+let p=Math.min(a.goal,achievementProgress(a)),done=p>=a.goal,claimed=state.claimedAchievements.includes(a.id);
+return `<div class="achievement"><div class="row-between"><b>${a.name}</b><span class="badge">${claimed?'✓ ГОТОВО':'+'+a.reward+' 🪙'}</span></div>
+<p class="muted">${a.desc}</p><div class="progress"><div class="progress-fill" style="width:${p/a.goal*100}%"></div></div>
+<div class="item-bottom"><span class="muted">${number(p)} / ${number(a.goal)}</span>
+<button class="btn" ${!done||claimed?'disabled':''} onclick="claimAchievement('${a.id}')">${claimed?'Получено':'Забрать'}</button></div></div>`;
+}).join('');
+}
+function claimAchievement(id){
+let a=achievements.find(x=>x.id===id);
+if(!a||state.claimedAchievements.includes(id)||achievementProgress(a)<a.goal)return;
+state.claimedAchievements.push(id);addCoins(a.reward);
+popup('Достижение получено!',a.name+' · +'+a.reward+' монет');
+render();save();
+}
+function missionProgress(id){
+if(id==='tap')return state.clicks%1000;
+if(id==='income')return Math.floor(earnedTotal)%10000;
+if(id==='buy')return state.upgradesBought;
+return 0;
+}
+function renderMissions(){
+if(state.missionDate!==today()){state.missionDate=today();state.claimedMissions=[]}
+$('dailyMissions').innerHTML=missions.map(m=>{
+let p=Math.min(m.goal,missionProgress(m.id)),done=p>=m.goal,claimed=state.claimedMissions.includes(m.id);
+return `<div class="quest"><div class="row-between"><b>${m.name}</b><span class="badge">+${m.reward}</span></div>
+<p class="muted">${p} / ${m.goal}</p><div class="progress"><div class="progress-fill" style="width:${p/m.goal*100}%"></div></div>
+<div class="item-bottom"><span class="muted">${claimed?'Получено':done?'Готово':'В процессе'}</span>
+<button class="btn" ${!done||claimed?'disabled':''} onclick="claimMission('${m.id}')">Забрать</button></div></div>`;
+}).join('');
+}
+function claimMission(id){
+let m=missions.find(x=>x.id===id);
+if(!m||state.claimedMissions.includes(id)||missionProgress(id)<m.goal)return;
+state.claimedMissions.push(id);addCoins(m.reward);
+popup('Задание выполнено!','Получено '+m.reward+' монет.');
 render();save();
 }
 
-// ЕЖЕДНЕВНАЯ НАГРАДА
 function renderDaily(){
-const today=new Date().toISOString().slice(0,10);
-const claimed=state.lastDaily===today;
-$('dailyBtn').disabled=claimed;
-$('dailyBtn').textContent=claimed?'Уже получено':'Забрать награду';
-$('days').innerHTML=Array.from({length:7},(_,i)=>{
-const completed=i<state.dailyStreak;
-const current=i===state.dailyStreak;
-return `<div class="day ${completed?'claimed':current?'active':''}">${i+1}<br>${[100,200,300,500,700,1000,2500][i]}</div>`;
-}).join('');
+let t=today(),claimed=state.lastDaily===t;
+$('dailyBtn').disabled=claimed;$('dailyBtn').textContent=claimed?'Уже получено':'Забрать награду';
+let rewards=[100,200,300,500,700,1000,2500];
+$('days').innerHTML=rewards.map((v,i)=>`<div class="day ${i<state.dailyStreak?'claimed':i===state.dailyStreak&&!claimed?'active':''}">${i+1}<br>${v}</div>`).join('');
 $('dailyTitle').textContent='День '+Math.min(state.dailyStreak+1,7)+' — Бонус за вход';
 }
 function claimDaily(){
-const today=new Date().toISOString().slice(0,10);
-const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
-if(state.lastDaily===today)return;
-state.dailyStreak=state.lastDaily===yesterday?(state.dailyStreak%7)+1:1;
-const rewards=[100,200,300,500,700,1000,2500];
-const reward=rewards[state.dailyStreak-1];
-state.lastDaily=today;
-addCoins(reward);
-popup('Ежедневная награда!','День '+state.dailyStreak+': +'+reward+' монет!');
+let t=today(),y=new Date(Date.now()-86400000).toLocaleDateString('en-CA');
+if(state.lastDaily===t)return;
+state.dailyStreak=state.lastDaily===y?(state.dailyStreak%7)+1:1;
+let reward=[100,200,300,500,700,1000,2500][state.dailyStreak-1];
+state.lastDaily=t;addCoins(reward);
+popup('Ежедневная награда!','День '+state.dailyStreak+': +'+reward+' монет.');
 render();save();
 }
 
-// ОКНО
-function popup(title,text){
-$('modalTitle').textContent=title;
-$('modalText').textContent=text;
-$('modal').classList.remove('hidden');
-}
-function closeModal(){$('modal').classList.add('hidden')}
-
-// МАГАЗИН
-const shopItems=[
-{id:'boost',name:'⚡ Ускорение x2',desc:'Удваивает доход на 24 часа.',price:50},
-{id:'auto',name:'🤖 Автокликер',desc:'Автоматический майнинг на 24 часа.',price:100}
-];
 function renderShop(){
-$('shopList').innerHTML=shopItems.map(item=>`
-<div class="item"><h3>${item.name}</h3><p>${item.desc}</p>
-<div class="item-bottom"><b class="purple">⭐ ${item.price} Stars</b>
-<button class="btn purple-btn" onclick="buyStars('${item.id}')">Купить</button></div></div>
-`).join('');
+$('shopList').innerHTML=shopItems.map(x=>`<div class="item"><h3>${x.name}</h3><p>${x.desc}</p>
+<div class="item-bottom"><b class="purple">⭐ ${x.price} Stars</b><button class="btn purple-btn" onclick="buyStars('${x.id}')">Купить</button></div></div>`).join('');
 }
-async function buyStars(id){
-const item=shopItems.find(x=>x.id===id);
-if(!item)return;
-popup('Демо-магазин','Покупка '+item.name+'. Для настоящей оплаты подключи сервер Telegram Stars.');
+function buyStars(id){
+let item=shopItems.find(x=>x.id===id);if(!item)return;
+popup('Магазин в разработке','Покупки через Telegram Stars будут активированы после подключения серверной оплаты. Сейчас списания не происходит.');
 }
-
-// РЕФЕРАЛЬНАЯ СИСТЕМА
 async function invite(){
-const user=tg?.initDataUnsafe?.user;
-const botUsername='YOUR_BOT_USERNAME';
-const uid=user?.id||'demo_user';
-const link=`https://t.me/${botUsername}?startapp=ref_${uid}`;
-try{
-if(navigator.share)await navigator.share({title:'Cyber Miner',text:'Создай свою IT-империю!',url:link});
-else if(navigator.clipboard){
-await navigator.clipboard.writeText(link);
-popup('Ссылка скопирована!','Отправь её другу, чтобы пригласить его в игру.');
-}else popup('Твоя ссылка',link);
-}catch(e){if(e.name!=='AbortError')popup('Реферальная ссылка',link)}
+let user=tg?.initDataUnsafe?.user;
+let botUsername='YOUR_BOT_USERNAME';
+let link=`https://t.me/${botUsername}?startapp=ref_${user?.id||'demo'}`;
+try{if(navigator.share)await navigator.share({title:'Cyber Miner',text:'Создай свою IT-империю!',url:link});
+else if(navigator.clipboard){await navigator.clipboard.writeText(link);popup('Ссылка скопирована',link)}
+else popup('Реферальная ссылка',link)}catch(e){if(e.name!=='AbortError')popup('Реферальная ссылка',link)}
 $('refInfo').textContent=link;
 }
 
-// ОБНОВЛЕНИЕ ИГРЫ
 function update(){
-state.income=getIncome();
-
-while(state.level<100){
-const next=state.level*1000;
-if(state.coins<next)break;
-state.coins-=next;
-state.level++;
-popup('Новый уровень офиса!','Твой офис достиг уровня '+state.level+'!');
-}
-
+let level=officeLevel(),next=xpForNext(),current=state.officeXP;
+state.level=level;state.income=getIncome();
 $('coins').textContent=number(state.coins);
-$('income').textContent=number(state.income*getMultiplier());
+$('income').textContent=number(state.income);
 $('energyText').textContent=Math.floor(state.energy)+' / '+state.maxEnergy;
 $('energyFill').style.width=state.energy/state.maxEnergy*100+'%';
-$('level').textContent=state.level;
-$('officeBadge').textContent='LVL '+state.level;
+$('level').textContent=level;$('officeBadge').textContent='LVL '+level;
+$('officeProgress').style.width=next?Math.min(100,(current-((level-1)*(level-1)*1000))/(next-((level-1)*(level-1)*1000))*100)+'%':'100%';
+$('officeText').textContent=level>=100?'Максимальный уровень компании':'Опыт компании: '+number(current);
 $('refCount').textContent=state.refCount;
-
-const next=state.level*1000;
-const progress=Math.min(100,state.coins/next*100);
-$('officeProgress').style.width=progress+'%';
-$('officeText').textContent='Прогресс развития: '+number(state.coins)+' / '+number(next);
+$('empireLevel').textContent=level;
+$('empireServers').textContent=getFarmTotal();
+$('empireIncome').textContent=number(state.income);
+$('empireEarned').textContent=number(earnedTotal);
+$('localScore').textContent=number(earnedTotal+getFarmTotal()*100+level*1000);
 }
 function render(){
-update();
-renderUpgrades();
-renderFarm();
-renderQuests();
-renderDaily();
-renderShop();
+update();renderUpgrades();renderFarm();renderBuildings();renderResearch();
+renderQuests();renderAchievements();renderMissions();renderDaily();renderShop();
+}
+function refreshVisible(){
+let active=document.querySelector('.page.active')?.id;
+if(active==='empire'){renderUpgrades();renderFarm();renderBuildings()}
+if(active==='research')renderResearch();
+if(active==='tasks'){renderQuests();renderAchievements();renderMissions()}
 }
 
-// ИГРОВОЙ ЦИКЛ
+let offlineSeconds=Math.min(Math.max(0,(Date.now()-(state.lastSave||Date.now()))/1000),8*60*60);
+if(offlineSeconds>0){
+let offlineGain=(Number(state.income)||0)*offlineSeconds;
+if(offlineGain>0){state.coins+=offlineGain;earnedTotal+=offlineGain;state.officeXP+=offlineGain*.1}
+}
+
+let startParam=tg?.initDataUnsafe?.start_param||'';
+if(startParam.startsWith('ref_')){
+/* Подтверждение реферала выполняется сервером после проверки Telegram initData. */
+}
+
+render();
+if(offlineSeconds>60&&state.income>0){
+let gain=(Number(state.income)||0)*offlineSeconds;
+popup('Пока тебя не было','Твоя инфраструктура заработала примерно '+number(gain)+' монет.');
+}
+save();
+
 setInterval(()=>{
-const now=Date.now();
-const dt=Math.min((now-lastTick)/1000,5);
-lastTick=now;
-
-state.energy=Math.min(state.maxEnergy,state.energy+dt*2);
-const multiplier=getMultiplier();
-if(state.income>0)addCoins(state.income*multiplier*dt);
-if(now<state.autoUntil)addCoins(dt*multiplier);
-
+let now=Date.now(),dt=Math.min((now-lastTick)/1000,5);lastTick=now;
+state.energy=Math.min(state.maxEnergy,state.energy+dt*(2+(state.buildings.warehouse||0)*.2));
+let mult=getMultiplier();
+if(state.income>0)addCoins(state.income*dt);
+if(now<state.autoUntil){
+let autoRate=1+(state.research.automation||0)*.5;
+addCoins(dt*autoRate*mult);
+}
+state.science+=(getScienceRate()*dt);
 update();
+if(now-lastRender>5000){refreshVisible();lastRender=now}
 if(now-lastSave>5000){save();lastSave=now}
 },1000);
 
-// ОФЛАЙН-ДОХОД
-const offlineSeconds=Math.min(
-Math.max(0,(Date.now()-(state.lastSave||Date.now()))/1000),
-8*60*60
-);
-if(offlineSeconds>0&&state.income>0){
-const offlineGain=state.income*offlineSeconds;
-state.coins+=offlineGain;
-earnedTotal+=offlineGain;
-}
-
-// РЕФЕРАЛЬНЫЙ ПАРАМЕТР
-const startParam=tg?.initDataUnsafe?.start_param||'';
-if(startParam.startsWith('ref_')){
-const refId=startParam.substring(4);
-if(refId&&refId!==String(tg?.initDataUnsafe?.user?.id||'')){
-// Подтверждение приглашения и выдача бонуса выполняются сервером.
-}
-}
-
-// ЗАПУСК
-render();
-save();
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 </script>
