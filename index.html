@@ -3,9 +3,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080b18">
-<title>Cyber Miner — IT Empire</title>
+<title>CYBER MINER — IT Empire</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -21,173 +21,363 @@
   --muted:#8793ae;
   --border:rgba(0,245,255,.17);
 }
-* {box-sizing:border-box}
-body {
+
+* {
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+html,body {
   margin:0;
-  background:radial-gradient(ellipse at 50% 5%,#152344 0%,#080b18 60%);
+  width:100%;
+  min-height:100%;
+  background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  min-height:100vh;
-  padding-bottom:95px;
+  touch-action:pan-y;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
 }
-button {font:inherit;color:inherit;cursor:pointer}
+
+button {
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+input {user-select:text;-webkit-user-select:text}
+
+body {
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 5%,#152344 0%,#080b18 60%);
+  padding-bottom:calc(90px + env(safe-area-inset-bottom));
+}
+
 .app {max-width:520px;margin:auto;padding:17px}
+
 .top {
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   margin-bottom:18px;
 }
-.logo {font-size:20px;font-weight:900;letter-spacing:1px}
+
+.logo {
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
 .logo span {color:var(--cyan)}
+
 .level {
-  background:#17243c;border:1px solid var(--border);
-  padding:8px 12px;border-radius:12px;font-size:12px;
+  background:#17243c;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:12px;
 }
+
 .stats {
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
+
 .stat {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:14px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:14px;
+  min-width:0;
 }
+
 .stat small {color:var(--muted);font-size:11px}
-.stat strong {display:block;font-size:21px;margin-top:7px}
+.stat strong {display:block;font-size:21px;margin-top:7px;overflow-wrap:anywhere}
 .green {color:var(--green)}
 .cyan {color:var(--cyan)}
 .purple {color:var(--purple)}
+
 .panel {
   background:linear-gradient(145deg,#141d34,#0d1325);
   border:1px solid var(--border);
-  border-radius:19px;padding:17px;margin-top:14px;
+  border-radius:19px;
+  padding:17px;
+  margin-top:14px;
 }
+
 .center {text-align:center}
+
 .server-area {
-  position:relative;margin:15px auto 8px;
-  width:210px;height:210px;display:grid;place-items:center;
+  position:relative;
+  margin:15px auto 8px;
+  width:210px;
+  height:210px;
+  display:grid;
+  place-items:center;
 }
+
 .server-glow {
-  position:absolute;width:185px;height:185px;border-radius:50%;
+  position:absolute;
+  width:185px;
+  height:185px;
+  border-radius:50%;
   background:rgba(0,245,255,.09);
   box-shadow:0 0 45px rgba(0,245,255,.2);
   animation:pulse 2.5s infinite;
 }
+
 .server {
-  position:relative;width:145px;height:155px;
-  border:2px solid var(--cyan);border-radius:16px;
+  position:relative;
+  width:145px;
+  height:155px;
+  border:2px solid var(--cyan);
+  border-radius:16px;
   background:linear-gradient(145deg,#182b49,#080e20);
   box-shadow:0 0 25px rgba(0,245,255,.25),inset 0 0 20px #00f5ff15;
-  display:flex;flex-direction:column;justify-content:center;gap:11px;
-  padding:15px;z-index:1;transition:transform .08s;
-  user-select:none;-webkit-tap-highlight-color:transparent;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:11px;
+  padding:15px;
+  z-index:1;
+  transition:transform .08s;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
 }
+
 .server:active {transform:scale(.94)}
+
 .server-line {
-  height:24px;border:1px solid #00f5ff70;
-  border-radius:5px;background:#00f5ff0b;
-  display:flex;align-items:center;justify-content:space-between;
+  height:24px;
+  border:1px solid #00f5ff70;
+  border-radius:5px;
+  background:#00f5ff0b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   padding:0 9px;
 }
+
 .server-line i {
-  width:7px;height:7px;background:var(--green);
-  border-radius:50%;box-shadow:0 0 8px var(--green);
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--green);
 }
+
 .server-line span {font-size:9px;color:var(--cyan)}
 .tap-hint {color:var(--muted);font-size:12px}
+
 .energy-bar,.progress {
-  height:9px;background:#26314b;border-radius:20px;
-  overflow:hidden;margin-top:9px;
+  height:9px;
+  background:#26314b;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:9px;
 }
+
 .energy-fill,.progress-fill {
-  height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));
-  border-radius:20px;transition:width .2s;
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:20px;
+  transition:width .2s;
 }
+
 .energy-label {
-  display:flex;justify-content:space-between;
-  color:var(--muted);font-size:11px;margin-top:12px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
 }
+
 .float {
-  position:fixed;pointer-events:none;z-index:100;
-  color:var(--green);font-weight:bold;font-size:22px;
+  position:fixed;
+  pointer-events:none;
+  z-index:100;
+  color:var(--green);
+  font-weight:bold;
+  font-size:22px;
   text-shadow:0 0 12px var(--green);
   animation:floatUp .8s forwards;
 }
+
 @keyframes floatUp {
-  from{opacity:1;transform:translateY(0) scale(1)}
-  to{opacity:0;transform:translateY(-85px) scale(1.4)}
+  from {opacity:1;transform:translateY(0) scale(1)}
+  to {opacity:0;transform:translateY(-85px) scale(1.4)}
 }
+
 @keyframes pulse {
-  50%{transform:scale(1.08);opacity:.55}
+  50% {transform:scale(1.08);opacity:.55}
 }
+
 .section-title {font-size:17px;font-weight:bold;margin:0 0 13px}
+
 .item {
-  background:var(--panel2);border:1px solid #263653;
-  border-radius:14px;padding:13px;margin-top:10px;
+  background:var(--panel2);
+  border:1px solid #263653;
+  border-radius:14px;
+  padding:13px;
+  margin-top:10px;
 }
-.item-head {display:flex;justify-content:space-between;gap:8px}
+
+.item-head {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+
 .item h3 {margin:0 0 6px;font-size:14px}
 .item p {margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+
 .item-bottom {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:12px;
 }
+
 .btn {
-  border:0;border-radius:10px;padding:10px 14px;
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
   background:linear-gradient(100deg,#00bcca,#5265ff);
-  font-weight:bold;font-size:12px;color:white;
+  font-weight:bold;
+  font-size:12px;
+  color:white;
 }
+
 .btn:disabled {opacity:.4;cursor:not-allowed}
 .btn.secondary {background:#263653}
 .btn.purple-btn {background:linear-gradient(100deg,#8139dc,#bc48fa)}
+
 .reward {
   background:linear-gradient(135deg,#24204c,#152b4c);
-  border:1px solid #7956cf;border-radius:15px;
-  padding:15px;margin-bottom:12px;
+  border:1px solid #7956cf;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:12px;
 }
-.days {display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+
+.days {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  margin:12px 0;
+}
+
 .day {
-  background:#222d49;border-radius:9px;text-align:center;
-  padding:9px 2px;font-size:10px;color:var(--muted);
+  background:#222d49;
+  border-radius:9px;
+  text-align:center;
+  padding:9px 2px;
+  font-size:10px;
+  color:var(--muted);
 }
+
 .day.active {border:1px solid var(--cyan);color:var(--cyan)}
 .day.claimed {background:#164a43;color:var(--green)}
+
 .quest {
-  background:var(--panel2);border-radius:13px;
-  padding:13px;margin-top:10px;
+  background:var(--panel2);
+  border-radius:13px;
+  padding:13px;
+  margin-top:10px;
 }
+
 .quest p {font-size:12px;color:var(--muted)}
-.quest-row {display:flex;justify-content:space-between;gap:8px;align-items:center}
+
+.quest-row {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+}
+
 .nav {
-  position:fixed;bottom:0;left:0;right:0;
-  max-width:520px;margin:auto;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  background:#0e1527f5;border-top:1px solid var(--border);
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  max-width:520px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#0e1527f5;
+  border-top:1px solid var(--border);
   padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(15px);z-index:50;
+  backdrop-filter:blur(15px);
+  z-index:50;
 }
+
 .nav button {
-  background:none;border:0;color:var(--muted);
-  font-size:10px;padding:5px 0;
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:10px;
+  padding:5px 0;
 }
-.nav button span {display:block;font-size:21px;margin-bottom:5px}
+
+.nav button span {
+  display:block;
+  font-size:21px;
+  margin-bottom:5px;
+}
+
 .nav button.active {color:var(--cyan)}
+
 .page {display:none}
 .page.active {display:block}
+
 .hidden {display:none!important}
-.notice {font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+
+.notice {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:10px;
+}
+
 .modal-bg {
-  position:fixed;inset:0;background:#000b;z-index:200;
-  display:flex;align-items:center;justify-content:center;padding:20px;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
+
 .modal {
-  width:100%;max-width:380px;background:#151e35;
-  border:1px solid var(--cyan);border-radius:20px;
-  padding:20px;text-align:center;
+  width:100%;
+  max-width:380px;
+  background:#151e35;
+  border:1px solid var(--cyan);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
 }
+
 .modal h2 {color:var(--cyan)}
 .close {float:right;background:none;border:0;font-size:20px}
 .badge {
-  font-size:10px;background:#243d53;color:var(--cyan);
-  padding:5px 8px;border-radius:7px;
+  font-size:10px;
+  background:#243d53;
+  color:var(--cyan);
+  padding:5px 8px;
+  border-radius:7px;
 }
+
 </style>
 </head>
 
@@ -210,12 +400,16 @@ button {font:inherit;color:inherit;cursor:pointer}
   </div>
 </div>
 
-<!-- MINING -->
+<!-- МАЙНИНГ -->
+
 <section class="page active" id="mining">
+
   <div class="panel center">
     <div class="badge">● СИСТЕМА МАЙНИНГА АКТИВНА</div>
+
     <div class="server-area" id="serverArea">
       <div class="server-glow"></div>
+
       <div class="server" id="server">
         <div class="server-line"><span>CORE SERVER</span><i></i></div>
         <div class="server-line"><span>GPU SYSTEM</span><i></i></div>
@@ -223,39 +417,59 @@ button {font:inherit;color:inherit;cursor:pointer}
         <div class="server-line"><span>NETWORK</span><i></i></div>
       </div>
     </div>
+
     <h2 class="cyan" id="tapValue">+1 монета</h2>
     <div class="tap-hint">Нажимай на сервер, чтобы добывать монеты</div>
+
     <div class="energy-label">
       <span>⚡ Энергия</span>
       <span id="energyText">100 / 100</span>
     </div>
-    <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+
+    <div class="energy-bar">
+      <div class="energy-fill" id="energyFill"></div>
+    </div>
   </div>
 
   <div class="panel">
     <div class="section-title">🏢 Твоя IT-империя</div>
+
     <div class="item">
       <div class="item-head">
-        <div><h3>Уровень офиса</h3><p>Развивай инфраструктуру своей компании</p></div>
+        <div>
+          <h3>Уровень офиса</h3>
+          <p>Развивай инфраструктуру своей компании</p>
+        </div>
         <span class="badge" id="officeBadge">LVL 1</span>
       </div>
-      <div class="progress"><div class="progress-fill" id="officeProgress"></div></div>
+
+      <div class="progress">
+        <div class="progress-fill" id="officeProgress"></div>
+      </div>
+
       <p id="officeText" style="margin-top:8px">До следующего уровня</p>
     </div>
   </div>
 
   <div class="panel">
     <div class="section-title">🎁 Ежедневная награда</div>
+
     <div class="reward">
       <h3 id="dailyTitle">День 1 — Бонус за вход</h3>
-      <p>Заходи 7 дней подряд и получай всё более ценные награды.</p>
+      <p>Заходи 7 дней подряд и получай более ценные награды.</p>
+
       <div class="days" id="days"></div>
-      <button class="btn" id="dailyBtn" onclick="claimDaily()">Забрать награду</button>
+
+      <button class="btn" id="dailyBtn" onclick="claimDaily()">
+        Забрать награду
+      </button>
     </div>
   </div>
+
 </section>
 
-<!-- UPGRADES -->
+<!-- УЛУЧШЕНИЯ -->
+
 <section class="page" id="upgrades">
   <div class="panel">
     <div class="section-title">🖥 Улучшения оборудования</div>
@@ -263,7 +477,8 @@ button {font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- QUESTS -->
+<!-- КВЕСТЫ -->
+
 <section class="page" id="quests">
   <div class="panel">
     <div class="section-title">🎯 Квесты</div>
@@ -271,17 +486,27 @@ button {font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- FRIENDS -->
+<!-- ДРУЗЬЯ И МАГАЗИН -->
+
 <section class="page" id="friends">
+
   <div class="panel">
     <div class="section-title">👥 Реферальная программа</div>
+
     <div class="reward">
       <h3>Приглашай друзей!</h3>
       <p>Получи 500 монет за каждого приглашённого друга.</p>
       <h2 class="cyan">+500 🪙</h2>
-      <button class="btn" onclick="invite()">Пригласить друга ↗</button>
-      <p class="notice" id="refInfo">Твоя реферальная ссылка будет создана автоматически.</p>
+
+      <button class="btn" onclick="invite()">
+        Пригласить друга ↗
+      </button>
+
+      <p class="notice" id="refInfo">
+        Твоя реферальная ссылка будет создана автоматически.
+      </p>
     </div>
+
     <div class="item">
       <h3>👥 Приглашено друзей</h3>
       <strong class="cyan" id="refCount">0</strong>
@@ -291,18 +516,36 @@ button {font:inherit;color:inherit;cursor:pointer}
   <div class="panel">
     <div class="section-title">⭐ Магазин</div>
     <div id="shopList"></div>
-    <p class="notice">Оплата Telegram Stars требует подключения серверного обработчика платежей.</p>
+    <p class="notice">
+      Для настоящей оплаты Telegram Stars необходимо подключить сервер.
+    </p>
   </div>
+
 </section>
 
 </div>
 
+<!-- НИЖНЕЕ МЕНЮ -->
+
 <nav class="nav">
-  <button class="active" onclick="showPage('mining',this)"><span>⛏️</span>Майнинг</button>
-  <button onclick="showPage('upgrades',this)"><span>🖥️</span>Улучшения</button>
-  <button onclick="showPage('quests',this)"><span>🎯</span>Квесты</button>
-  <button onclick="showPage('friends',this)"><span>👥</span>Друзья</button>
+  <button class="active" onclick="showPage('mining',this)">
+    <span>⛏️</span>Майнинг
+  </button>
+
+  <button onclick="showPage('upgrades',this)">
+    <span>🖥️</span>Улучшения
+  </button>
+
+  <button onclick="showPage('quests',this)">
+    <span>🎯</span>Квесты
+  </button>
+
+  <button onclick="showPage('friends',this)">
+    <span>👥</span>Друзья
+  </button>
 </nav>
+
+<!-- ОКНО НАГРАД -->
 
 <div class="modal-bg hidden" id="modal">
   <div class="modal">
@@ -315,7 +558,9 @@ button {font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <script>
+
 const tg = window.Telegram?.WebApp;
+
 if (tg) {
   tg.ready();
   tg.expand();
@@ -323,54 +568,113 @@ if (tg) {
   tg.setBackgroundColor('#080b18');
 }
 
+// Дополнительная защита от двойного увеличения на iOS
+document.addEventListener('dblclick', function(e) {
+  e.preventDefault();
+}, {passive:false});
+
+document.addEventListener('gesturestart', function(e) {
+  e.preventDefault();
+}, {passive:false});
+
+document.addEventListener('gesturechange', function(e) {
+  e.preventDefault();
+}, {passive:false});
+
+document.addEventListener('gestureend', function(e) {
+  e.preventDefault();
+}, {passive:false});
+
 const $ = id => document.getElementById(id);
 
 const defaultState = {
-  coins: 0,
-  energy: 100,
-  maxEnergy: 100,
-  level: 1,
-  clicks: 0,
-  upgradesBought: 0,
-  income: 0,
-  dailyStreak: 0,
-  lastDaily: '',
-  dailyCycle: '',
-  quests: {},
-  claimedQuests: [],
-  upgrades: [0,0,0],
-  refCount: 0,
-  referralBonusClaimed: [],
-  boostUntil: 0,
-  autoUntil: 0,
-  lastSave: Date.now()
+  coins:0,
+  energy:100,
+  maxEnergy:100,
+  level:1,
+  clicks:0,
+  upgradesBought:0,
+  income:0,
+  dailyStreak:0,
+  lastDaily:'',
+  claimedQuests:[],
+  upgrades:[0,0,0],
+  refCount:0,
+  boostUntil:0,
+  autoUntil:0,
+  lastSave:Date.now()
 };
 
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem('cyberMinerSave') || '{}'); } catch(e) {}
+let saved={};
 
-let state = {...defaultState,...saved};
+try {
+  saved=JSON.parse(localStorage.getItem('cyberMinerSave')||'{}');
+} catch(e) {}
 
-const upgradeData = [
-  {name:'🎮 Видеокарты RTX',desc:'Мощные GPU для ускоренного майнинга.',base:100,income:2},
-  {name:'🗄 Серверные стойки',desc:'Масштабируй вычислительную мощность.',base:500,income:12},
-  {name:'🤖 ИИ-алгоритмы',desc:'Умные алгоритмы для максимальной прибыли.',base:2000,income:60}
+let state={...defaultState,...saved};
+
+state.upgrades=Array.isArray(state.upgrades)
+  ?state.upgrades:[0,0,0];
+
+state.claimedQuests=Array.isArray(state.claimedQuests)
+  ?state.claimedQuests:[];
+
+let earnedTotal=Number(state.earnedTotal||0);
+let lastTick=Date.now();
+let lastSave=Date.now();
+
+const upgradeData=[
+  {
+    name:'🎮 Видеокарты RTX',
+    desc:'Мощные GPU для ускоренного майнинга.',
+    base:100,
+    income:2
+  },
+  {
+    name:'🗄 Серверные стойки',
+    desc:'Масштабируй вычислительную мощность.',
+    base:500,
+    income:12
+  },
+  {
+    name:'🤖 ИИ-алгоритмы',
+    desc:'Умные алгоритмы для максимальной прибыли.',
+    base:2000,
+    income:60
+  }
 ];
 
-const questData = [
-  {id:'clicks',name:'Сделать 100 кликов',goal:100,reward:200,field:'clicks'},
-  {id:'upgrades',name:'Купить 3 улучшения',goal:3,reward:500,field:'upgradesBought'},
-  {id:'earn',name:'Заработать 1000 монет',goal:1000,reward:300,field:'earned'}
+const questData=[
+  {
+    id:'clicks',
+    name:'Сделать 100 кликов',
+    goal:100,
+    reward:200,
+    field:'clicks'
+  },
+  {
+    id:'upgrades',
+    name:'Купить 3 улучшения',
+    goal:3,
+    reward:500,
+    field:'upgradesBought'
+  },
+  {
+    id:'earn',
+    name:'Заработать 1000 монет',
+    goal:1000,
+    reward:300,
+    field:'earned'
+  }
 ];
-
-let earnedTotal = Number(state.earnedTotal || 0);
-let lastTick = Date.now();
-let lastSave = Date.now();
 
 function save() {
-  state.lastSave = Date.now();
-  state.earnedTotal = earnedTotal;
-  localStorage.setItem('cyberMinerSave',JSON.stringify(state));
+  state.lastSave=Date.now();
+  state.earnedTotal=earnedTotal;
+
+  try {
+    localStorage.setItem('cyberMinerSave',JSON.stringify(state));
+  } catch(e) {}
 }
 
 function number(n) {
@@ -378,149 +682,271 @@ function number(n) {
 }
 
 function getMultiplier() {
-  return Date.now() < state.boostUntil ? 2 : 1;
+  return Date.now()<state.boostUntil?2:1;
 }
 
 function getIncome() {
-  return upgradeData.reduce((sum,u,i)=>sum+u.income*state.upgrades[i],0);
+  return upgradeData.reduce(
+    (sum,u,i)=>sum+u.income*(state.upgrades[i]||0),
+    0
+  );
 }
 
 function showPage(id,btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
   $(id).classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
   btn.classList.add('active');
   render();
 }
 
 function addCoins(amount) {
-  state.coins += amount;
-  earnedTotal += amount;
-  update();
+  if(!Number.isFinite(amount)||amount<=0)return;
+
+  state.coins+=amount;
+  earnedTotal+=amount;
 }
 
 function floatText(x,y,text) {
   const el=document.createElement('div');
+
   el.className='float';
   el.textContent=text;
   el.style.left=x+'px';
   el.style.top=y+'px';
+
   document.body.appendChild(el);
+
   setTimeout(()=>el.remove(),850);
 }
 
+// МАЙНИНГ
+
 $('server').addEventListener('pointerdown',e=>{
+
   if(state.energy<1) {
     tg?.HapticFeedback?.notificationOccurred('warning');
     return;
   }
+
   state.energy=Math.max(0,state.energy-1);
-  const gain=1*getMultiplier();
+
+  const gain=getMultiplier();
+
   addCoins(gain);
   state.clicks++;
+
   floatText(e.clientX,e.clientY,'+'+gain);
+
   tg?.HapticFeedback?.impactOccurred('light');
+
   update();
 });
 
+// ПОКУПКА УЛУЧШЕНИЙ
+
 function buyUpgrade(index) {
+
   const u=upgradeData[index];
-  const cost=Math.floor(u.base*Math.pow(1.65,state.upgrades[index]));
-  if(state.coins<cost) return;
+
+  const cost=Math.floor(
+    u.base*Math.pow(1.65,state.upgrades[index])
+  );
+
+  if(state.coins<cost)return;
+
   state.coins-=cost;
   state.upgrades[index]++;
   state.upgradesBought++;
+
   tg?.HapticFeedback?.notificationOccurred('success');
+
   render();
+  save();
 }
 
 function renderUpgrades() {
+
   $('upgradeList').innerHTML=upgradeData.map((u,i)=>{
+
     const count=state.upgrades[i];
-    const cost=Math.floor(u.base*Math.pow(1.65,count));
+
+    const cost=Math.floor(
+      u.base*Math.pow(1.65,count)
+    );
+
     return `
-    <div class="item">
-      <div class="item-head">
-        <div><h3>${u.name}</h3><p>${u.desc}</p></div>
-        <span class="badge">x${count}</span>
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <h3>${u.name}</h3>
+            <p>${u.desc}</p>
+          </div>
+          <span class="badge">x${count}</span>
+        </div>
+
+        <div class="item-bottom">
+          <div>
+            <b class="green">+${u.income}/сек</b>
+            <p>Стоимость: ${number(cost)} 🪙</p>
+          </div>
+
+          <button class="btn"
+            ${state.coins<cost?'disabled':''}
+            onclick="buyUpgrade(${i})">
+            Купить
+          </button>
+        </div>
       </div>
-      <div class="item-bottom">
-        <div><b class="green">+${u.income}/сек</b><p>Стоимость: ${number(cost)} 🪙</p></div>
-        <button class="btn" ${state.coins<cost?'disabled':''} onclick="buyUpgrade(${i})">Купить</button>
-      </div>
-    </div>`;
+    `;
   }).join('');
 }
 
+// КВЕСТЫ
+
 function renderQuests() {
+
   $('questList').innerHTML=questData.map(q=>{
-    let progress=q.id==='earn'?earnedTotal:state[q.field]||0;
+
+    let progress=q.id==='earn'
+      ?earnedTotal
+      :state[q.field]||0;
+
     progress=Math.min(progress,q.goal);
+
     const done=progress>=q.goal;
+
     const claimed=state.claimedQuests.includes(q.id);
+
     return `
-    <div class="quest">
-      <div class="quest-row">
-        <b>${q.name}</b>
-        <span class="badge">${claimed?'ГОТОВО':'+'+q.reward+' 🪙'}</span>
+      <div class="quest">
+        <div class="quest-row">
+          <b>${q.name}</b>
+          <span class="badge">
+            ${claimed?'ГОТОВО':'+'+q.reward+' 🪙'}
+          </span>
+        </div>
+
+        <p>${number(progress)} / ${number(q.goal)}</p>
+
+        <div class="progress">
+          <div class="progress-fill"
+            style="width:${progress/q.goal*100}%">
+          </div>
+        </div>
+
+        <div class="item-bottom">
+          <span class="notice">
+            ${done?'Задание выполнено':'Выполняй задание'}
+          </span>
+
+          <button class="btn"
+            ${!done||claimed?'disabled':''}
+            onclick="claimQuest('${q.id}')">
+            ${claimed?'Получено':'Забрать'}
+          </button>
+        </div>
       </div>
-      <p>${number(progress)} / ${number(q.goal)}</p>
-      <div class="progress"><div class="progress-fill" style="width:${progress/q.goal*100}%"></div></div>
-      <div class="item-bottom">
-        <span class="notice">${done?'Задание выполнено':'Выполняй задание'}</span>
-        <button class="btn" ${!done||claimed?'disabled':''} onclick="claimQuest('${q.id}')">
-          ${claimed?'Получено':'Забрать'}
-        </button>
-      </div>
-    </div>`;
+    `;
   }).join('');
 }
 
 function claimQuest(id) {
+
   const q=questData.find(x=>x.id===id);
+
   if(!q||state.claimedQuests.includes(id))return;
-  const progress=id==='earn'?earnedTotal:state[q.field]||0;
+
+  const progress=id==='earn'
+    ?earnedTotal
+    :state[q.field]||0;
+
   if(progress<q.goal)return;
+
   state.claimedQuests.push(id);
+
   addCoins(q.reward);
-  popup('Квест выполнен!',`Ты получил ${q.reward} монет!`);
+
+  popup(
+    'Квест выполнен!',
+    'Ты получил '+q.reward+' монет!'
+  );
+
   render();
+  save();
 }
 
+// ЕЖЕДНЕВНАЯ НАГРАДА
+
 function renderDaily() {
+
   const today=new Date().toISOString().slice(0,10);
-  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+
   const claimed=state.lastDaily===today;
+
   $('dailyBtn').disabled=claimed;
-  $('dailyBtn').textContent=claimed?'Уже получено':'Забрать награду';
+
+  $('dailyBtn').textContent=claimed
+    ?'Уже получено'
+    :'Забрать награду';
 
   $('days').innerHTML=Array.from({length:7},(_,i)=>{
+
     const completed=i<state.dailyStreak;
     const current=i===state.dailyStreak;
-    return `<div class="day ${completed?'claimed':current?'active':''}">
-      ${i+1}<br>${[100,200,300,500,700,1000,2500][i]}
-    </div>`;
+
+    return `
+      <div class="day ${
+        completed?'claimed':current?'active':''
+      }">
+        ${i+1}<br>
+        ${[100,200,300,500,700,1000,2500][i]}
+      </div>
+    `;
   }).join('');
 
-  $('dailyTitle').textContent='День '+Math.min(state.dailyStreak+1,7)+' — Бонус за вход';
+  $('dailyTitle').textContent=
+    'День '+Math.min(state.dailyStreak+1,7)+' — Бонус за вход';
 }
 
 function claimDaily() {
+
   const today=new Date().toISOString().slice(0,10);
-  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+
+  const yesterday=new Date(Date.now()-86400000)
+    .toISOString().slice(0,10);
+
   if(state.lastDaily===today)return;
 
   state.dailyStreak=state.lastDaily===yesterday
-    ?(state.dailyStreak%7)+1:1;
+    ?(state.dailyStreak%7)+1
+    :1;
 
   const rewards=[100,200,300,500,700,1000,2500];
+
   const reward=rewards[state.dailyStreak-1];
+
   state.lastDaily=today;
 
   addCoins(reward);
-  popup('Ежедневная награда!',`День ${state.dailyStreak}: +${reward} монет!`);
+
+  popup(
+    'Ежедневная награда!',
+    'День '+state.dailyStreak+': +'+reward+' монет!'
+  );
+
   render();
+  save();
 }
+
+// ОКНО
 
 function popup(title,text) {
   $('modalTitle').textContent=title;
@@ -532,122 +958,156 @@ function closeModal() {
   $('modal').classList.add('hidden');
 }
 
+// МАГАЗИН
+
 const shopItems=[
-  {id:'boost',name:'⚡ Ускорение x2',desc:'Удваивает весь доход на 24 часа.',price:50},
-  {id:'auto',name:'🤖 Автокликер',desc:'Автоматический майнинг на 24 часа.',price:100}
+  {
+    id:'boost',
+    name:'⚡ Ускорение x2',
+    desc:'Удваивает доход на 24 часа.',
+    price:50
+  },
+  {
+    id:'auto',
+    name:'🤖 Автокликер',
+    desc:'Автоматический майнинг на 24 часа.',
+    price:100
+  }
 ];
 
 function renderShop() {
+
   $('shopList').innerHTML=shopItems.map(item=>`
     <div class="item">
       <h3>${item.name}</h3>
       <p>${item.desc}</p>
+
       <div class="item-bottom">
         <b class="purple">⭐ ${item.price} Stars</b>
-        <button class="btn purple-btn" onclick="buyStars('${item.id}')">Купить</button>
+
+        <button class="btn purple-btn"
+          onclick="buyStars('${item.id}')">
+          Купить
+        </button>
       </div>
     </div>
   `).join('');
 }
 
-// Счёт выставляется сервером.
-// Заменить URL на свой HTTPS endpoint,
-// который создаёт invoice link через Telegram Bot API.
+// ДЕМО-ОПЛАТА
+
 async function buyStars(id) {
+
   const item=shopItems.find(x=>x.id===id);
+
   if(!item)return;
 
-  const demoMode=true;
-
-  if(demoMode) {
-    popup('Демо-магазин','Покупка '+item.name+'. Для настоящей оплаты подключи сервер и Telegram Stars.');
-    return;
-  }
-
-  try {
-    const response=await fetch('https://YOUR-DOMAIN.COM/api/create-invoice',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({product:id})
-    });
-    const data=await response.json();
-
-    if(!data.invoiceUrl)throw new Error('Invoice URL missing');
-
-    tg.openInvoice(data.invoiceUrl,status=>{
-      if(status==='paid') {
-        popup('Покупка успешна','Оплата подтверждена Telegram. Ожидается активация товара сервером.');
-      }
-    });
-  } catch(e) {
-    popup('Ошибка оплаты','Не удалось создать счёт. Попробуй позже.');
-  }
+  popup(
+    'Демо-магазин',
+    'Покупка '+item.name+
+    '. Для настоящей оплаты подключи сервер Telegram Stars.'
+  );
 }
 
+// РЕФЕРАЛЬНАЯ СИСТЕМА
+
 async function invite() {
+
   const user=tg?.initDataUnsafe?.user;
+
   const botUsername='YOUR_BOT_USERNAME';
+
   const uid=user?.id||'demo_user';
-  const link=`https://t.me/${botUsername}?startapp=ref_${uid}`;
+
+  const link=
+    `https://t.me/${botUsername}?startapp=ref_${uid}`;
 
   try {
+
     if(navigator.share) {
-      await navigator.share({title:'Cyber Miner',text:'Создай свою IT-империю!',url:link});
+
+      await navigator.share({
+        title:'Cyber Miner',
+        text:'Создай свою IT-империю!',
+        url:link
+      });
+
     } else if(navigator.clipboard) {
+
       await navigator.clipboard.writeText(link);
-      popup('Ссылка скопирована!','Отправь её другу, чтобы пригласить его в игру.');
+
+      popup(
+        'Ссылка скопирована!',
+        'Отправь её другу, чтобы пригласить его в игру.'
+      );
+
     } else {
+
       popup('Твоя ссылка',link);
     }
+
   } catch(e) {
-    if(e.name!=='AbortError')popup('Реферальная ссылка',link);
+
+    if(e.name!=='AbortError') {
+      popup('Реферальная ссылка',link);
+    }
   }
 
   $('refInfo').textContent=link;
 }
 
-// Тестовая функция. В production бонус выдаёт только сервер
-// после проверки реального нового пользователя.
-function demoReferralBonus() {
-  if(!confirm('Начислить демонстрационный бонус за приглашение?'))return;
-  state.coins+=500;
-  state.refCount++;
-  update();
-  popup('Бонус получен','+500 монет. Это локальный тест, не подтверждённое приглашение.');
-}
- 
+// ОБНОВЛЕНИЕ ИГРЫ
+
 function update() {
-  state.income = getIncome();
 
-  $('coins').textContent = number(state.coins);
-  $('income').textContent = number(state.income * getMultiplier());
-  $('energyText').textContent = Math.floor(state.energy) + ' / ' + state.maxEnergy;
-  $('energyFill').style.width = state.energy / state.maxEnergy * 100 + '%';
-  $('level').textContent = state.level;
-  $('officeBadge').textContent = 'LVL ' + state.level;
-  $('refCount').textContent = state.refCount;
+  state.income=getIncome();
 
-  while (state.level < 100) {
-    const next = state.level * 1000;
-    if (state.coins < next) break;
+  // ПОВЫШЕНИЕ УРОВНЯ ОФИСА
 
-    state.coins -= next;
+  while(state.level<100) {
+
+    const next=state.level*1000;
+
+    if(state.coins<next)break;
+
+    state.coins-=next;
     state.level++;
 
     popup(
       'Новый уровень офиса!',
-      'Твой офис достиг уровня ' + state.level + '!'
+      'Твой офис достиг уровня '+state.level+'!'
     );
   }
 
-  const next = state.level * 1000;
-  const progress = Math.min(100, state.coins / next * 100);
+  $('coins').textContent=number(state.coins);
 
-  $('officeProgress').style.width = progress + '%';
-  $('officeText').textContent =
-    'Прогресс развития: ' + number(state.coins) + ' / ' + number(next);
+  $('income').textContent=
+    number(state.income*getMultiplier());
 
-  $('coins').textContent = number(state.coins);
+  $('energyText').textContent=
+    Math.floor(state.energy)+' / '+state.maxEnergy;
+
+  $('energyFill').style.width=
+    state.energy/state.maxEnergy*100+'%';
+
+  $('level').textContent=state.level;
+
+  $('officeBadge').textContent='LVL '+state.level;
+
+  $('refCount').textContent=state.refCount;
+
+  const next=state.level*1000;
+
+  const progress=Math.min(
+    100,
+    state.coins/next*100
+  );
+
+  $('officeProgress').style.width=progress+'%';
+
+  $('officeText').textContent=
+    'Прогресс развития: '+
+    number(state.coins)+' / '+number(next);
 }
 
 function render() {
@@ -658,20 +1118,35 @@ function render() {
   renderShop();
 }
 
-// Игровой цикл
+// ИГРОВОЙ ЦИКЛ
+
 setInterval(()=>{
+
   const now=Date.now();
+
   const dt=Math.min((now-lastTick)/1000,5);
+
   lastTick=now;
 
-  state.energy=Math.min(state.maxEnergy,state.energy+dt*2);
+  // ВОССТАНОВЛЕНИЕ ЭНЕРГИИ
+
+  state.energy=Math.min(
+    state.maxEnergy,
+    state.energy+dt*2
+  );
+
+  // ПАССИВНЫЙ ДОХОД
 
   const multiplier=getMultiplier();
-  if(state.income>0)addCoins(state.income*multiplier*dt);
+
+  if(state.income>0) {
+    addCoins(state.income*multiplier*dt);
+  }
+
+  // АВТОКЛИКЕР
 
   if(now<state.autoUntil) {
-    const autoGain=dt*multiplier;
-    addCoins(autoGain);
+    addCoins(dt*multiplier);
   }
 
   update();
@@ -680,36 +1155,56 @@ setInterval(()=>{
     save();
     lastSave=now;
   }
+
 },1000);
 
-// Восстановление офлайн-дохода
+// ОФЛАЙН-ДОХОД
+
 const offlineSeconds=Math.min(
-  Math.max(0,(Date.now()-(state.lastSave||Date.now()))/1000),
- 8*60*60
+  Math.max(
+    0,
+    (Date.now()-(state.lastSave||Date.now()))/1000
+  ),
+  8*60*60
 );
-if(offlineSeconds>0 && state.income>0) {
+
+if(offlineSeconds>0&&state.income>0) {
+
   const offlineGain=state.income*offlineSeconds;
+
   state.coins+=offlineGain;
   earnedTotal+=offlineGain;
 }
 
-// Получение реферального параметра
-const startParam=tg?.initDataUnsafe?.start_param||'';
+// РЕФЕРАЛЬНЫЙ ПАРАМЕТР
+
+const startParam=
+  tg?.initDataUnsafe?.start_param||'';
+
 if(startParam.startsWith('ref_')) {
+
   const refId=startParam.substring(4);
-  if(refId && refId!==String(tg?.initDataUnsafe?.user?.id||'')) {
-    // Здесь сервер должен проверить, что пользователь новый
-    // и начислить бонус один раз обеим сторонам.
+
+  if(
+    refId&&
+    refId!==String(tg?.initDataUnsafe?.user?.id||'')
+  ) {
+    // Подтверждение приглашения и выдача бонуса
+    // выполняются сервером после проверки пользователя.
   }
 }
+
+// ЗАПУСК
 
 render();
 save();
 
-window.addEventListener('beforeunload',save);
+window.addEventListener('pagehide',save);
+
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)save();
 });
+
 </script>
 </body>
 </html>
