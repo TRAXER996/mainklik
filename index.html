@@ -8,772 +8,319 @@
 <title>CYBER MINER 2.2 — IT Empire</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#080b18;--panel:#11182b;--panel2:#17213a;--cyan:#00f5ff;--purple:#a855f7;--green:#42ff9b;--gold:#ffbf5b;--text:#f4f7ff;--muted:#8793ae;--border:#00f5ff30}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;touch-action:pan-y;overscroll-behavior:none}
-body{padding-bottom:100px;background:radial-gradient(ellipse at 50% 0%,#19284a,#080b18 65%)}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-.app{max-width:560px;margin:auto;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}
-.level{background:#17243c;border:1px solid var(--border);padding:8px 11px;border-radius:12px;font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat,.panel{background:linear-gradient(145deg,#141d34,#0d1325);border:1px solid var(--border);border-radius:16px;padding:14px}
-.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:21px;margin-top:6px;overflow-wrap:anywhere}
-.panel{margin-top:13px}.center{text-align:center}
-.cyan{color:var(--cyan)}.green{color:var(--green)}.purple{color:var(--purple)}.gold{color:var(--gold)}
-.section-title{font-size:16px;font-weight:bold;margin:0 0 12px}
-.badge{font-size:10px;background:#243d53;color:var(--cyan);padding:5px 8px;border-radius:7px;white-space:nowrap}
-.item,.quest,.farm-card,.research-card,.building-card,.achievement{background:var(--panel2);border:1px solid #263653;border-radius:13px;padding:12px;margin-top:10px}
-.item-head,.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item h3{margin:0 0 5px;font-size:14px}.item p,.muted{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
-.item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
-.btn{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(100deg,#00aeba,#5265ff);font-weight:bold;font-size:11px;color:white}
-.btn.secondary{background:#293754}.btn.purple-btn{background:linear-gradient(100deg,#8139dc,#bc48fa)}
-.btn:disabled{opacity:.35}
-.progress,.energy-bar{height:8px;background:#26314b;border-radius:20px;overflow:hidden;margin-top:9px}
-.progress-fill,.energy-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .25s}
-.page{display:none}.page.active{display:block}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:#0e1527f5;border-top:1px solid var(--border);padding:8px 3px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);z-index:50}
-.nav button{border:0;background:none;color:var(--muted);font-size:9px;padding:4px 0}
-.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:var(--cyan)}
-.server-area{position:relative;margin:15px auto 8px;width:210px;height:190px;display:grid;place-items:center}
-.server-glow{position:absolute;width:175px;height:175px;border-radius:50%;background:#00f5ff15;box-shadow:0 0 45px #00f5ff40;animation:pulse 2.5s infinite}
-.server{position:relative;width:140px;height:150px;border:2px solid var(--cyan);border-radius:15px;background:linear-gradient(145deg,#182b49,#080e20);box-shadow:0 0 25px #00f5ff55,inset 0 0 20px #00f5ff15;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px;z-index:1}
-.server:active{transform:scale(.94)}
-.server-line{height:23px;border:1px solid #00f5ff70;border-radius:5px;background:#00f5ff0b;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
-.server-line i,.rack-lights i{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:blink 1s infinite}
-.server-line span{font-size:8px;color:var(--cyan)}
-.tap-hint{font-size:11px;color:var(--muted)}
-.energy-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}
-.float{position:fixed;pointer-events:none;z-index:100;color:var(--green);font-weight:bold;font-size:20px;text-shadow:0 0 12px var(--green);animation:floatUp .8s forwards}
-@keyframes floatUp{to{opacity:0;transform:translateY(-80px) scale(1.3)}}
-@keyframes pulse{50%{transform:scale(1.1);opacity:.5}}
-@keyframes blink{50%{opacity:.25}}
-@keyframes flow{to{background-position:0 40px}}
-@keyframes roomPulse{50%{box-shadow:inset 0 0 35px #00eaff22,0 0 18px #00eaff18}}
-.farm-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.farm-stat{background:#101b32;border:1px solid #25415c;border-radius:11px;padding:11px;text-align:center}
-.farm-stat small{display:block;color:var(--muted);font-size:10px}.farm-stat b{display:block;color:var(--cyan);font-size:18px;margin-top:5px}
-.farm-room{position:relative;overflow:hidden;background:linear-gradient(180deg,#07101f,#101e37 70%,#17223a);border:1px solid #24506a;border-radius:14px;padding:13px;margin-top:10px;animation:roomPulse 4s infinite}
-.farm-room:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 24px,#00eaff18 25px)}
-.farm-room-title{position:relative;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:13px}
-.rack-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
-.rack{height:110px;border:1px solid #28617b;border-radius:7px;background:linear-gradient(90deg,#0b1425,#1b2b45,#0a1427);padding:7px 5px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 12px #0008}
-.rack-top{display:flex;justify-content:space-between;font-size:14px}.rack-lights{display:flex;gap:3px}.rack-lights i{width:5px;height:5px}
-.rack-slots{display:flex;flex-direction:column;gap:5px}
-.rack-slot{height:11px;border:1px solid #315675;border-radius:2px;background:linear-gradient(90deg,#0b172b,#203b59);display:flex;align-items:center;justify-content:flex-end;padding:0 4px;gap:3px}
-.rack-slot b{width:16px;height:2px;background:var(--cyan);box-shadow:0 0 6px var(--cyan);animation:flow 1s linear infinite}
-.rack-slot i{width:4px;height:4px;border-radius:50%;background:var(--green)}
-.rack-label{font-size:8px;color:var(--cyan);white-space:nowrap;overflow:hidden;text-align:center}
-.rack-count{font-size:9px;color:var(--green);text-align:center}
-.rack.gpu{border-color:#9860e9;box-shadow:0 0 12px #a855f744}.rack.quantum{border-color:#00eaff;box-shadow:0 0 15px #00eaff55}.rack.ai{border-color:#42ff9b;box-shadow:0 0 15px #42ff9b44}.rack.datacenter{border-color:#ffbf5b;box-shadow:0 0 18px #ffbf5b55}.rack.cluster{border-color:#ff58cf;box-shadow:0 0 18px #ff58cf55}.rack.center{border-color:#fff;box-shadow:0 0 20px #ffffff55}
-.room-empty{text-align:center;color:var(--muted);font-size:11px;padding:22px 5px;grid-column:1/-1}
-.farm-room.level-2{border-color:#9860e9}.farm-room.level-3{border-color:#00eaff;box-shadow:0 0 20px #00eaff22}.farm-room.level-4{border-color:#42ff9b}.farm-room.level-5{border-color:#ffbf5b}
-.farm-card-top{display:flex;gap:9px;align-items:center}.farm-icon{font-size:27px}.farm-card-info{flex:1}
-.farm-card-info b{font-size:13px}.farm-card-info p{margin:4px 0;color:var(--muted);font-size:10px}
-.farm-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}.farm-card-actions .btn{padding:9px 3px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
-.day{background:#222d49;border-radius:8px;text-align:center;padding:8px 1px;font-size:9px;color:var(--muted)}
-.day.active{border:1px solid var(--cyan);color:var(--cyan)}.day.claimed{background:#164a43;color:var(--green)}
-.reward{background:linear-gradient(135deg,#24204c,#152b4c);border:1px solid #7956cf;border-radius:13px;padding:13px}
-.modal-bg{position:fixed;inset:0;background:#000b;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal{width:100%;max-width:380px;background:#151e35;border:1px solid var(--cyan);border-radius:20px;padding:20px;text-align:center}
-.modal h2{color:var(--cyan)}.close{float:right;background:none;border:0;font-size:20px}
-.hidden{display:none!important}.notice{font-size:10px;color:var(--muted);line-height:1.5;margin-top:9px}
-.big-number{font-size:25px;font-weight:bold;color:var(--cyan)}
+:root{--bg:#080b18;--panel:#11182b;--panel2:#17213a;--line:#263454;--cyan:#37e8ff;--blue:#638cff;--purple:#a879ff;--green:#42e6a4;--gold:#ffc65c;--red:#ff667d;--muted:#91a0bf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2b50 0,#080b18 55%);color:#f3f6ff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:85px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.top{padding:18px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:1.5px}.logo span{color:var(--cyan)}
+.ver{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+.wrap{max-width:680px;margin:auto;padding:0 13px}
+.balance{background:linear-gradient(135deg,#142746,#17203b 60%,#241c48);border:1px solid #315078;border-radius:20px;padding:17px;margin:8px 0 12px;box-shadow:0 10px 35px #0005}
+.small{color:var(--muted);font-size:11px}.money{font-size:32px;font-weight:900;margin:5px 0;color:#fff;letter-spacing:.3px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.stat{background:#080f21a8;border:1px solid #2a3a5b;border-radius:12px;padding:9px 7px;text-align:center;min-width:0}
+.stat b{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere}.stat span{font-size:10px;color:var(--muted)}
+.progress{height:7px;background:#25314b;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0}
+.section{background:linear-gradient(145deg,#111a2e,#0e1528);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.head h2{font-size:15px;margin:0}.tag{font-size:10px;color:var(--cyan);background:#143044;padding:5px 8px;border-radius:20px}
+.room{height:170px;border-radius:14px;background:linear-gradient(#101d35,#080e1d);border:1px solid #273c5c;position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center;gap:7px;padding:15px}
+.room:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#263d5a55 50%,transparent 51%),linear-gradient(transparent 49%,#263d5a55 50%,transparent 51%);background-size:35px 35px;opacity:.5}
+.serverbox{z-index:1;width:42px;height:95px;border:1px solid #3b6d91;border-radius:6px;background:linear-gradient(90deg,#172e4a,#0d1729);box-shadow:0 0 13px #25cfff33;position:relative;display:flex;flex-direction:column;justify-content:space-evenly;padding:7px 5px}
+.serverbox:before{content:"";position:absolute;top:7px;left:6px;width:5px;height:5px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
+.serverbox i{height:4px;background:#275273;border-radius:4px;display:block}.serverbox:nth-child(2n){height:115px}.serverbox:nth-child(3n){height:75px}
+.tapbtn{width:100%;margin-top:12px;padding:15px;border-radius:13px;background:linear-gradient(100deg,#126c91,#334cbb);font-weight:900;font-size:16px;box-shadow:0 5px 18px #147bb344}
+.tapbtn:active,.action:active,.nav button:active{transform:scale(.98)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{background:#121d33;border:1px solid #273958;border-radius:13px;padding:12px;margin:8px 0}
+.item h3{font-size:13px;margin:0 0 5px}.item p{font-size:11px;color:var(--muted);line-height:1.4;margin:4px 0}
+.action{background:linear-gradient(100deg,#176f9b,#4855c8);padding:9px 12px;border-radius:10px;font-weight:800;font-size:11px;white-space:nowrap}
+.action.green{background:linear-gradient(100deg,#087d68,#20b987)}.action.gold{background:linear-gradient(100deg,#94621a,#d79a31);color:#160f05}
+.action:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.contract-reward{color:var(--gold);font-size:11px;font-weight:bold}
-.contract-tag{font-size:9px;color:var(--purple);background:#392456;padding:5px 7px;border-radius:7px}
+.mini{background:#121d33;border:1px solid #273958;border-radius:12px;padding:11px}.mini b{font-size:13px;display:block;margin:5px 0}.mini span{font-size:10px;color:var(--muted)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#090e1df2;border-top:1px solid #263553;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+.nav button{background:none;color:#8392b0;font-size:10px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button strong{font-size:19px}.nav button.active{color:var(--cyan)}
+.page{display:none}.page.active{display:block}
+.notice{font-size:11px;color:var(--muted);text-align:center;padding:12px}
+.good{color:var(--green)}.cyan{color:var(--cyan)}.goldtxt{color:var(--gold)}
+.badge{font-size:9px;padding:4px 7px;border-radius:10px;background:#20344a;color:var(--cyan)}
+.footer{text-align:center;color:#667694;font-size:10px;padding:16px}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top">
-<div class="logo">CYBER<span>MINER</span> <small style="font-size:9px;color:var(--purple)">2.2</small></div>
-<div class="level">🏢 Офис <b id="level">1</b></div>
-</header>
-
-<div class="stats">
-<div class="stat"><small>💰 БАЛАНС</small><strong class="cyan" id="coins">0</strong></div>
-<div class="stat"><small>⚡ ДОХОД / СЕК</small><strong class="green" id="income">0</strong></div>
+<div class="top"><div class="logo">CYBER <span>MINER</span></div><div class="ver">IT EMPIRE · v2.2</div></div>
+<div class="wrap">
+<div class="balance">
+ <div class="small">КАПИТАЛ ИМПЕРИИ</div>
+ <div class="money" id="coins">0 ₵</div>
+ <div class="row"><span class="small">Доход в секунду</span><b class="good" id="income">+0 ₵/сек</b></div>
+ <div class="progress"><i id="levelbar"></i></div>
+ <div class="row" style="margin-top:6px"><span class="small" id="level">Уровень 1</span><span class="small" id="xp">0 / 1000 XP</span></div>
+ <div class="stats">
+  <div class="stat"><span>НАУКА</span><b id="science">0.00 🔬</b></div>
+  <div class="stat"><span>ЭНЕРГИЯ</span><b id="energy">100/100</b></div>
+  <div class="stat"><span>СЕРВЕРЫ</span><b id="serverCount">0</b></div>
+ </div>
 </div>
 
-<section class="page active" id="mining">
-<div class="panel center">
-<div class="badge">● CYBER CORE ONLINE</div>
-<div class="server-area">
-<div class="server-glow"></div>
-<div class="server" id="server">
-<div class="server-line"><span>CORE SERVER</span><i></i></div>
-<div class="server-line"><span>GPU SYSTEM</span><i></i></div>
-<div class="server-line"><span>AI ENGINE</span><i></i></div>
-<div class="server-line"><span>NETWORK</span><i></i></div>
-</div>
-</div>
-<h2 class="cyan" id="tapValue">+1 монета</h2>
-<div class="tap-hint">Нажимай на сервер для майнинга</div>
-<div class="energy-label"><span>⚡ Энергия</span><span id="energyText">100 / 100</span></div>
-<div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
-</div>
-
-<div class="panel">
-<div class="section-title">🏢 Развитие компании</div>
-<div class="row-between"><b>Уровень офиса</b><span class="badge" id="officeBadge">LVL 1</span></div>
-<div class="progress"><div class="progress-fill" id="officeProgress"></div></div>
-<p class="notice" id="officeText">Опыт компании</p>
+<div class="page active" id="page-mining">
+ <div class="section">
+  <div class="head"><h2>🖥️ Серверная ферма</h2><span class="tag" id="farmStatus">ONLINE</span></div>
+  <div class="room" id="serverRoom">
+   <div class="serverbox"><i></i><i></i><i></i><i></i></div>
+   <div class="serverbox"><i></i><i></i><i></i><i></i></div>
+   <div class="serverbox"><i></i><i></i><i></i><i></i></div>
+   <div class="serverbox"><i></i><i></i><i></i><i></i></div>
+   <div class="serverbox"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <button class="tapbtn" id="tap">⚡ ДОБЫВАТЬ ВРУЧНУЮ</button>
+  <div class="row" style="margin-top:9px"><span class="small">За нажатие: <b id="tapPower">+1 ₵</b></span><span class="small">Восстановление энергии: 1/сек</span></div>
+ </div>
+ <div class="section">
+  <div class="head"><h2>⚙️ Серверы для покупки</h2><span class="tag">7 ТИПОВ</span></div>
+  <div id="serverList"></div>
+ </div>
 </div>
 
-<div class="panel">
-<div class="section-title">🏭 Серверная ферма</div>
-<div class="farm-summary">
-<div class="farm-stat"><small>🖥 Серверов</small><b id="farmTotal">0</b></div>
-<div class="farm-stat"><small>⚡ Доход / сек</small><b id="farmIncome">0</b></div>
-</div>
-<div class="farm-room" id="farmRoom">
-<div class="farm-room-title"><span>◉ SERVER ROOM</span><span id="farmStatus">ОЖИДАНИЕ</span></div>
-<div class="rack-grid" id="rackGrid"></div>
-</div>
-<p class="notice">Развивай инфраструктуру во вкладке «Империя».</p>
+<div class="page" id="page-empire">
+ <div class="section"><div class="head"><h2>🏙️ Инфраструктура империи</h2><span class="tag">РАЗВИТИЕ</span></div><div id="buildingList"></div></div>
+ <div class="section"><div class="head"><h2>🧰 Оборудование</h2><span class="tag">АПГРЕЙДЫ</span></div><div id="upgradeList"></div></div>
+ <div class="section"><div class="head"><h2>📈 Автоматизация</h2><p class="small">Автоматический майнинг приносит дополнительный доход.</p><div id="autoBox"></div></div>
 </div>
 
-<div class="panel">
-<div class="section-title">🎁 Ежедневная награда</div>
-<div class="reward">
-<h3 id="dailyTitle">День 1 — Бонус за вход</h3>
-<p class="muted">Заходи 7 дней подряд и получай награды.</p>
-<div class="days" id="days"></div>
-<button class="btn" id="dailyBtn" onclick="claimDaily()">Забрать награду</button>
-</div>
-</div>
-</section>
-
-<section class="page" id="empire">
-<div class="panel">
-<div class="section-title">🏢 Твоя IT-империя</div>
-<div class="grid2">
-<div class="farm-stat"><small>Уровень компании</small><b id="empireLevel">1</b></div>
-<div class="farm-stat"><small>Всего серверов</small><b id="empireServers">0</b></div>
-<div class="farm-stat"><small>Общий доход</small><b id="empireIncome">0</b></div>
-<div class="farm-stat"><small>Заработано всего</small><b id="empireEarned">0</b></div>
-</div>
-<div id="buildingList"></div>
-</div>
-<div class="panel">
-<div class="section-title">🖥️ Оборудование</div>
-<div id="upgradeList"></div>
-</div>
-<div class="panel">
-<div class="section-title">🏭 Строительство серверной</div>
-<p class="notice">Каждый сервер приносит постоянный доход.</p>
-<div id="farmShop"></div>
-</div>
-</section>
-
-<section class="page" id="research">
-<div class="panel">
-<div class="section-title">🧬 Лаборатория исследований</div>
-<p class="muted">Наука производится автоматически. Лаборатория значительно увеличивает скорость.</p>
-<div class="farm-stat" style="margin-top:12px"><small>Научные очки</small><b id="sciencePoints">0</b></div>
-<div class="farm-stat" style="margin-top:8px"><small>Производство науки / сек</small><b id="scienceRate">0.05</b></div>
-<div id="researchList"></div>
-</div>
-<div class="panel">
-<div class="section-title">⚡ Активные технологии</div>
-<div id="activeResearch" class="muted">Пока нет открытых технологий.</div>
-</div>
-</section>
-
-<section class="page" id="tasks">
-<div class="panel">
-<div class="section-title">📜 Ежедневные контракты</div>
-<p class="muted">Контракты обновляются каждый день.</p>
-<div id="dailyContracts"></div>
-</div>
-<div class="panel">
-<div class="section-title">🏆 Большие контракты</div>
-<p class="muted">Крупные цели развития твоей IT-империи.</p>
-<div id="bigContracts"></div>
-</div>
-<div class="panel">
-<div class="section-title">🎯 Контракты и квесты</div>
-<div id="questList"></div>
-</div>
-<div class="panel">
-<div class="section-title">🏅 Достижения</div>
-<div id="achievementList"></div>
-</div>
-<div class="panel">
-<div class="section-title">📅 Ежедневные задания</div>
-<div id="dailyMissions"></div>
-</div>
-<div class="panel">
-<div class="section-title">🚀 Награды за развитие серверной</div>
-<div id="milestones"></div>
-</div>
-</section>
-
-<section class="page" id="more">
-<div class="panel">
-<div class="section-title">👥 Приглашение друзей</div>
-<div class="reward">
-<h3>Приглашай друзей!</h3>
-<p class="muted">Реферальные награды будут начисляться после подключения серверной проверки приглашений.</p>
-<h2 class="cyan">+500 🪙</h2>
-<button class="btn" onclick="invite()">Пригласить друга ↗</button>
-<p class="notice" id="refInfo">Ссылка будет создана после настройки Telegram-бота.</p>
-</div>
-<div class="item"><b>👥 Приглашено друзей</b><div class="big-number" id="refCount">0</div></div>
-</div>
-<div class="panel">
-<div class="section-title">⭐ Магазин улучшений</div>
-<div id="shopList"></div>
-<p class="notice">Демонстрационный режим. Реальные покупки требуют Telegram Stars и серверной проверки.</p>
-</div>
-<div class="panel">
-<div class="section-title">🏅 Рейтинг корпораций</div>
-<div class="item"><b>Твой локальный результат</b><p>Для глобального рейтинга потребуется сервер.</p><div class="big-number" id="localScore">0</div></div>
-</div>
-<div class="panel">
-<div class="section-title">💾 Сохранение</div>
-<p class="muted">Прогресс сохраняется на этом устройстве.</p>
-<button class="btn secondary" onclick="save();popup('Сохранено','Прогресс сохранён на устройстве.')">Сохранить сейчас</button>
-</div>
-</section>
+<div class="page" id="page-science">
+ <div class="section">
+  <div class="head"><h2>🔬 Научный центр</h2><span class="tag">R&D</span></div>
+  <div class="grid2">
+   <div class="mini"><span>ПРОИЗВОДСТВО НАУКИ</span><b id="scienceRate">0.05 / сек</b><span>Лаборатория ускоряет исследования</span></div>
+   <div class="mini"><span>ОЧКИ НАУКИ</span><b id="scienceBalance">0.00</b><span>Используй для технологий</span></div>
+  </div>
+  <div id="researchList" style="margin-top:10px"></div>
+ </div>
 </div>
 
+<div class="page" id="page-tasks">
+ <div class="section"><div class="head"><h2>📋 Ежедневные контракты</h2><span class="tag" id="contractTimer">24 ЧАСА</span></div><div id="dailyContracts"></div></div>
+ <div class="section"><div class="head"><h2>🚀 Большие контракты</h2><span class="tag">ОДИН РАЗ</span></div><div id="bigContracts"></div></div>
+ <div class="section"><div class="head"><h2>🏆 Достижения</h2></div><div id="achievements"></div></div>
+ <div class="section"><div class="head"><h2>🎁 Ежедневная награда</h2></div><div id="dailyReward"></div></div>
+</div>
+
+<div class="page" id="page-more">
+ <div class="section"><div class="head"><h2>👤 Профиль империи</h2></div><div id="profile"></div></div>
+ <div class="section"><div class="head"><h2>💾 Сохранение</h2></div><p class="small">Прогресс сохраняется на этом устройстве автоматически. Для переноса на другое устройство понадобится облачное сохранение, которого пока нет.</p><button class="action" id="saveBtn">СОХРАНИТЬ СЕЙЧАС</button> <button class="action" id="exportBtn">ЭКСПОРТ СОХРАНЕНИЯ</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="action" id="importBtn">ИМПОРТ СОХРАНЕНИЯ</button></div>
+ <div class="section"><div class="head"><h2>ℹ️ О проекте</h2></div><p class="small">CYBER MINER 2.2 — экономическая игра о создании собственной IT-империи. Покупай серверы, развивай инфраструктуру, изучай технологии и выполняй контракты.</p><p class="small">Покупки за реальные деньги, реальные выплаты и глобальный онлайн-рейтинг пока не подключены.</p></div>
+</div>
+<div class="footer">CYBER MINER 2.2 · YOUR IT EMPIRE</div>
+</div>
 <nav class="nav">
-<button class="active" onclick="showPage('mining',this)"><span>⛏️</span>Майнинг</button>
-<button onclick="showPage('empire',this)"><span>🏢</span>Империя</button>
-<button onclick="showPage('research',this)"><span>🧬</span>Наука</button>
-<button onclick="showPage('tasks',this)"><span>🎯</span>Задания</button>
-<button onclick="showPage('more',this)"><span>☰</span>Ещё</button>
+ <button class="active" data-page="mining"><strong>⛏️</strong>Майнинг</button>
+ <button data-page="empire"><strong>🏙️</strong>Империя</button>
+ <button data-page="science"><strong>🔬</strong>Наука</button>
+ <button data-page="tasks"><strong>📋</strong>Задания</button>
+ <button data-page="more"><strong>☰</strong>Ещё</button>
 </nav>
-
-<div class="modal-bg hidden" id="modal">
-<div class="modal">
-<button class="close" onclick="closeModal()">✕</button>
-<h2 id="modalTitle">Награда!</h2>
-<div style="font-size:42px">🎁</div>
-<p id="modalText"></p>
-<button class="btn" onclick="closeModal()">Отлично!</button>
-</div>
-</div>
-
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080b18');tg.setBackgroundColor('#080b18')}catch(e){}}
-document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+(()=>{
+'use strict';
+const KEY='cyberMinerSave';
 const $=id=>document.getElementById(id);
-const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-
-const defaultState={
-coins:0,energy:100,maxEnergy:100,level:1,clicks:0,upgradesBought:0,
-income:0,dailyStreak:0,lastDaily:'',claimedQuests:[],upgrades:[0,0,0],
-refCount:0,boostUntil:0,autoUntil:0,lastSave:Date.now(),earnedTotal:0,
-officeXP:0,science:0,research:{},buildings:{office:0,lab:0,warehouse:0},
-farm:Array.from({length:7},()=>({count:0,level:1})),
-claimedAchievements:[],claimedMissions:[],missionDate:'',
-contractDate:'',claimedDailyContracts:[],claimedBigContracts:[],
-dailyContractStats:{clicks:0,earned:0,servers:0,upgrades:0},
-claimedMilestones:[],dailyMissionStats:{clicks:0,earned:0,upgrades:0}
-};
-
-let saved={};
-try{saved=JSON.parse(localStorage.getItem('cyberMinerSave')||'{}')}catch(e){}
-let state={...defaultState,...saved};
-state.upgrades=Array.isArray(state.upgrades)?state.upgrades:[0,0,0];
-state.claimedQuests=Array.isArray(state.claimedQuests)?state.claimedQuests:[];
-state.claimedAchievements=Array.isArray(state.claimedAchievements)?state.claimedAchievements:[];
-state.claimedMissions=Array.isArray(state.claimedMissions)?state.claimedMissions:[];
-state.claimedDailyContracts=Array.isArray(state.claimedDailyContracts)?state.claimedDailyContracts:[];
-state.claimedBigContracts=Array.isArray(state.claimedBigContracts)?state.claimedBigContracts:[];
-state.claimedMilestones=Array.isArray(state.claimedMilestones)?state.claimedMilestones:[];
-state.research=state.research&&typeof state.research==='object'?state.research:{};
-state.buildings={...defaultState.buildings,...(state.buildings||{})};
-state.farm=defaultState.farm.map((x,i)=>({
-count:Math.max(0,Number(saved.farm?.[i]?.count)||0),
-level:Math.max(1,Number(saved.farm?.[i]?.level)||1)
-}));
-state.energy=Math.max(0,Number(state.energy)||0);
-state.maxEnergy=Math.max(100,Number(state.maxEnergy)||100);
-state.energy=Math.min(state.energy,state.maxEnergy);
-state.officeXP=Math.max(0,Number(state.officeXP)||((Math.max(1,Number(saved.level)||1)-1)**2)*1000);
-state.science=Math.max(0,Number(state.science)||0);
-state.earnedTotal=Math.max(0,Number(state.earnedTotal)||0);
-state.dailyContractStats={...defaultState.dailyContractStats,...(state.dailyContractStats||{})};
-state.dailyMissionStats={...defaultState.dailyMissionStats,...(state.dailyMissionStats||{})};
-let earnedTotal=Math.max(0,Number(state.earnedTotal)||0);
-let lastTick=Date.now(),lastSave=Date.now(),lastRender=0;
-
-const upgradeData=[
-{name:'🎮 Видеокарты RTX',desc:'Мощные GPU для ускоренного майнинга.',base:100,income:2},
-{name:'🗄 Серверные стойки',desc:'Масштабируй вычислительную мощность.',base:500,income:12},
-{name:'🤖 ИИ-алгоритмы',desc:'Умные алгоритмы для максимальной прибыли.',base:2000,income:60}
+const now=()=>Date.now();
+const dayKey=()=>new Date().toLocaleDateString('en-CA');
+const SERVER_DEFS=[
+ {id:'basic',name:'Базовый сервер',icon:'🖥️',base:500,income:5,desc:'Надёжная основа твоей фермы.'},
+ {id:'gpu',name:'GPU-сервер',icon:'🎮',base:2500,income:25,desc:'Графические ускорители для вычислений.'},
+ {id:'quantum',name:'Квантовый сервер',icon:'⚛️',base:10000,income:100,desc:'Мощные квантовые вычисления.'},
+ {id:'ai',name:'AI-сервер',icon:'🤖',base:40000,income:400,desc:'Искусственный интеллект работает на тебя.'},
+ {id:'datacenter',name:'Дата-центр',icon:'🏢',base:150000,income:1500,desc:'Промышленная вычислительная мощность.'},
+ {id:'cluster',name:'Cyber Cluster',icon:'🔷',base:500000,income:5000,desc:'Высокопроизводительный кластер.'},
+ {id:'quantumai',name:'Quantum AI Center',icon:'💠',base:2000000,income:20000,desc:'Вершина вычислительной империи.'}
 ];
-const farmData=[
-{name:'Базовый сервер',icon:'🖥️',desc:'Начальная вычислительная мощность.',base:500,income:5,style:'basic'},
-{name:'GPU-сервер',icon:'🎮',desc:'Мощный сервер для обработки данных.',base:2500,income:25,style:'gpu'},
-{name:'Квантовый сервер',icon:'⚛️',desc:'Новое поколение вычислений.',base:10000,income:100,style:'quantum'},
-{name:'AI-сервер',icon:'🤖',desc:'Искусственный интеллект работает на тебя.',base:40000,income:400,style:'ai'},
-{name:'Дата-центр',icon:'🏢',desc:'Крупная инфраструктура IT-империи.',base:150000,income:1500,style:'datacenter'},
-{name:'Cyber Cluster',icon:'💠',desc:'Кластер высокопроизводительных вычислений.',base:500000,income:5000,style:'cluster'},
-{name:'Quantum AI Center',icon:'🌌',desc:'Передовой центр квантового ИИ.',base:2000000,income:20000,style:'center'}
+const BUILDINGS=[
+ {id:'office',name:'Главный офис',icon:'🏢',base:5000,desc:'Повышает престиж и уровень компании.'},
+ {id:'lab',name:'Научная лаборатория',icon:'🔬',base:12000,desc:'Каждая лаборатория добавляет +0.10 науки/сек.'},
+ {id:'warehouse',name:'Энергохранилище',icon:'🔋',base:8000,desc:'Каждое хранилище увеличивает запас энергии на 20.'}
 ];
-const buildings=[
-{id:'office',name:'🏢 Корпоративный офис',desc:'Повышает опыт компании за развитие.',base:5000},
-{id:'lab',name:'🔬 Научная лаборатория',desc:'Ускоряет производство научных очков.',base:12000},
-{id:'warehouse',name:'📦 Технический склад',desc:'Увеличивает максимальную энергию.',base:8000}
+const RESEARCH=[
+ {id:'efficiency',name:'Энергоэффективность',icon:'⚡',base:100,desc:'+10% ко всему доходу за уровень.'},
+ {id:'gpu',name:'GPU-оптимизация',icon:'🎮',base:250,desc:'+15% дохода серверов за уровень.'},
+ {id:'battery',name:'Супербатареи',icon:'🔋',base:150,desc:'+20 к максимальной энергии за уровень.'},
+ {id:'automation',name:'Автоматизация',icon:'🦾',base:400,desc:'Увеличивает силу автоматического майнинга.'}
 ];
-const researchData=[
-{id:'efficiency',name:'⚡ Энергоэффективность',desc:'+10% к доходу майнинга за уровень.',base:100},
-{id:'gpu',name:'🎮 GPU-оптимизация',desc:'+15% к доходу оборудования за уровень.',base:250},
-{id:'battery',name:'🔋 Сверхбатареи',desc:'+20 к максимальной энергии за уровень.',base:150},
-{id:'automation',name:'🤖 Автоматизация',desc:'Увеличивает скорость автоматического майнинга.',base:400}
+const UPGRADES=[
+ {id:'cpu',name:'Процессорный модуль',icon:'🧠',base:300,power:2,desc:'Увеличивает доход от оборудования.'},
+ {id:'gpu',name:'Ферма видеокарт',icon:'🎛️',base:1000,power:8,desc:'Мощный дополнительный источник дохода.'},
+ {id:'ai',name:'AI-алгоритм',icon:'🤖',base:5000,power:35,desc:'Оптимизирует вычислительные процессы.'}
 ];
-const questData=[
-{id:'clicks',name:'Сделать 100 кликов',goal:100,reward:200,field:'clicks'},
-{id:'upgrades',name:'Купить 3 улучшения',goal:3,reward:500,field:'upgradesBought'},
-{id:'earn',name:'Заработать 1000 монет',goal:1000,reward:300,field:'earnedTotal'},
-{id:'servers',name:'Построить 5 серверов',goal:5,reward:700,field:'servers'},
-{id:'research',name:'Открыть 2 уровня технологий',goal:2,reward:800,field:'research'}
+const DAILY=[
+ {id:'clicks',name:'Активность',desc:'Сделай 50 нажатий',target:50,reward:300,science:10},
+ {id:'earned',name:'Доход компании',desc:'Заработай 3 000 монет',target:3000,reward:600,science:20},
+ {id:'servers',name:'Расширение фермы',desc:'Купи 2 сервера',target:2,reward:800,science:25},
+ {id:'upgrades',name:'Модернизация',desc:'Купи 3 улучшения',target:3,reward:500,science:15}
 ];
-const achievements=[
-{id:'first',name:'Первый шаг',desc:'Заработать 100 монет',goal:100,reward:100,type:'earned'},
-{id:'miner',name:'Майнер',desc:'Сделать 500 кликов',goal:500,reward:500,type:'clicks'},
-{id:'rich',name:'Богатая компания',desc:'Заработать 10000 монет',goal:10000,reward:1000,type:'earned'},
-{id:'servers',name:'Серверный магнат',desc:'Построить 10 серверов',goal:10,reward:1500,type:'servers'},
-{id:'scientist',name:'Учёный',desc:'Открыть 3 технологии',goal:3,reward:1200,type:'research'}
+const BIG=[
+ {id:'earn25',name:'Первые большие обороты',desc:'Заработай 25 000 монет',target:25000,reward:5000,science:150,type:'earned'},
+ {id:'servers10',name:'Серверная империя',desc:'Владей 10 серверами',target:10,reward:7000,science:200,type:'servers'},
+ {id:'research5',name:'Научный прорыв',desc:'Изучи 5 технологий',target:5,reward:8000,science:300,type:'research'},
+ {id:'lab1',name:'Собственная лаборатория',desc:'Построй лабораторию',target:1,reward:10000,science:400,type:'lab'},
+ {id:'office10',name:'Корпорация',desc:'Достигни 10 уровня офиса',target:10,reward:15000,science:500,type:'level'}
 ];
-const missions=[
-{id:'tap',name:'Нажми на сервер 25 раз',goal:25,reward:150,type:'clicks'},
-{id:'income',name:'Заработай 500 монет',goal:500,reward:250,type:'earned'},
-{id:'buy',name:'Купи одно улучшение',goal:1,reward:200,type:'upgrades'}
-];
-const dailyContracts=[
-{id:'dc_click',name:'Активный майнер',desc:'Сделай 50 нажатий по серверу.',goal:50,type:'clicks',coins:300,science:10},
-{id:'dc_earn',name:'Первые заказы',desc:'Заработай 3000 монет.',goal:3000,type:'earned',coins:600,science:20},
-{id:'dc_servers',name:'Расширение сети',desc:'Построй 2 сервера.',goal:2,type:'servers',coins:800,science:25},
-{id:'dc_upgrade',name:'Модернизация',desc:'Купи 3 улучшения оборудования.',goal:3,type:'upgrades',coins:500,science:15},
-{id:'dc_lab',name:'Научная смена',desc:'Получи 20 научных очков.',goal:20,type:'science',coins:700,science:15},
-{id:'dc_building',name:'Новая инфраструктура',desc:'Построй одно здание.',goal:1,type:'buildings',coins:900,science:20}
-];
-const bigContracts=[
-{id:'bc_earn',name:'IT-корпорация',desc:'Заработай 25 000 монет за всё время.',goal:25000,type:'earnedTotal',coins:5000,science:150},
-{id:'bc_servers',name:'Серверный магнат',desc:'Построй 10 серверов.',goal:10,type:'servers',coins:7000,science:200},
-{id:'bc_research',name:'Научный прорыв',desc:'Открой 5 уровней технологий.',goal:5,type:'research',coins:8000,science:300},
-{id:'bc_lab',name:'Научный центр',desc:'Построй научную лабораторию.',goal:1,type:'lab',coins:10000,science:400},
-{id:'bc_office',name:'Большая корпорация',desc:'Достигни 10 уровня офиса.',goal:10,type:'office',coins:15000,science:500},
-{id:'bc_servers25',name:'Цифровая сеть',desc:'Построй 25 серверов.',goal:25,type:'servers',coins:20000,science:700},
-{id:'bc_science',name:'Гений науки',desc:'Накопи 1000 научных очков.',goal:1000,type:'science',coins:25000,science:800}
-];
-const milestones=[
-{id:'m1',goal:1,reward:250,science:10,name:'Первый сервер'},
-{id:'m5',goal:5,reward:1000,science:30,name:'Малая серверная'},
-{id:'m10',goal:10,reward:2500,science:75,name:'Серверная компания'},
-{id:'m25',goal:25,reward:7500,science:200,name:'Крупная инфраструктура'},
-{id:'m50',goal:50,reward:20000,science:500,name:'Цифровая империя'},
-{id:'m100',goal:100,reward:60000,science:1500,name:'Мировой дата-центр'}
-];
-const shopItems=[
-{id:'boost',name:'⚡ Ускорение x2',desc:'Удваивает доход на 24 часа.',price:50},
-{id:'auto',name:'🤖 Автоматический майнинг',desc:'Автоматический майнинг на 24 часа.',price:100}
-];
-
-function number(n){return Math.floor(Number(n)||0).toLocaleString('ru-RU')}
-function save(){
-state.lastSave=Date.now();state.earnedTotal=earnedTotal;
-try{localStorage.setItem('cyberMinerSave',JSON.stringify(state))}catch(e){}
-}
-function popup(title,text){
-$('modalTitle').textContent=title;$('modalText').textContent=text;$('modal').classList.remove('hidden');
-}
-function closeModal(){$('modal').classList.add('hidden')}
-function addCoins(n){
-if(!Number.isFinite(n)||n<=0)return;
-state.coins+=n;earnedTotal+=n;
-state.officeXP+=n*.1;
-state.dailyContractStats.earned+=n;
-state.dailyMissionStats.earned+=n;
-}
-function getMultiplier(){
-let m=Date.now()<state.boostUntil?2:1;
-m*=1+(state.research.efficiency||0)*.1;
-return m;
-}
-function getUpgradeIncome(){
-let base=upgradeData.reduce((s,u,i)=>s+u.income*(state.upgrades[i]||0),0);
-return base*(1+(state.research.gpu||0)*.15);
-}
-function getFarmIncome(){
-return farmData.reduce((s,u,i)=>s+u.income*state.farm[i].count*state.farm[i].level,0);
-}
-function getIncome(){return (getUpgradeIncome()+getFarmIncome())*getMultiplier()}
-function getFarmTotal(){return state.farm.reduce((s,f)=>s+f.count,0)}
-function researchCount(){return Object.values(state.research).reduce((s,n)=>s+(Number(n)||0),0)}
-function officeLevel(){return Math.min(100,1+Math.floor(Math.sqrt(state.officeXP/1000)))}
-function xpForNext(){let l=officeLevel();return l>=100?0:l*l*1000}
-function getBuildingCost(id){
-let b=buildings.find(x=>x.id===id);return Math.floor(b.base*Math.pow(1.7,state.buildings[id]||0));
-}
-function getScienceRate(){return .05+(state.buildings.lab||0)*.10}
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-$(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');render();
-}
-function floatText(x,y,t){
-const el=document.createElement('div');el.className='float';el.textContent=t;
-el.style.left=x+'px';el.style.top=y+'px';document.body.appendChild(el);
-setTimeout(()=>el.remove(),850);
-}
-$('server').addEventListener('pointerdown',e=>{
-if(state.energy<1){tg?.HapticFeedback?.notificationOccurred('warning');return}
-state.energy=Math.max(0,state.energy-1);
-let gain=getMultiplier();addCoins(gain);state.clicks++;
-state.dailyContractStats.clicks++;state.dailyMissionStats.clicks++;
-floatText(e.clientX,e.clientY,'+'+number(gain));
-tg?.HapticFeedback?.impactOccurred('light');update();save();
+const fresh=()=>({
+ coins:1000,energy:100,maxEnergy:100,level:1,clicks:0,upgradesBought:0,
+ earnedTotal:0,officeXP:0,science:0,lastSave:now(),lastDaily:0,dailyStreak:0,
+ boostUntil:0,autoUntil:0,buildings:{office:0,lab:0,warehouse:0},
+ farm:SERVER_DEFS.map(()=>({count:0,level:1})),
+ upgrades:{cpu:0,gpu:0,ai:0},research:{efficiency:0,gpu:0,battery:0,automation:0},
+ dailyDate:dayKey(),dailyStats:{clicks:0,earned:0,servers:0,upgrades:0},
+ claimedDaily:[],claimedBig:[],claimedAchievements:[],claimedDailyReward:0,
+ claimedMilestones:[],totalServersBought:0
 });
-
-function buyUpgrade(i){
-let u=upgradeData[i],cost=Math.floor(u.base*Math.pow(1.65,state.upgrades[i]));
-if(state.coins<cost)return;
-state.coins-=cost;state.upgrades[i]++;state.upgradesBought++;
-state.dailyContractStats.upgrades++;state.dailyMissionStats.upgrades++;
-tg?.HapticFeedback?.notificationOccurred('success');render();save();
+function load(){
+ let d=fresh();
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return d;
+  const s=JSON.parse(raw);
+  if(!s||typeof s!=='object')return d;
+  d={...d,...s};
+  d.buildings={...fresh().buildings,...(s.buildings||{})};
+  d.upgrades={...fresh().upgrades,...(s.upgrades||{})};
+  d.research={...fresh().research,...(s.research||{})};
+  d.dailyStats={...fresh().dailyStats,...(s.dailyStats||{})};
+  d.farm=SERVER_DEFS.map((def,i)=>{
+   const old=(s.farm||[])[i]||{};
+   return {count:Math.max(0,Number(old.count)||0),level:Math.max(1,Number(old.level)||1)};
+  });
+  ['claimedDaily','claimedBig','claimedAchievements','claimedMilestones'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
+  ['coins','energy','maxEnergy','level','clicks','upgradesBought','earnedTotal','officeXP','science','lastSave','dailyStreak','totalServersBought'].forEach(k=>{d[k]=Number(d[k])||0});
+  d.maxEnergy=Math.max(100,d.maxEnergy);
+  if(!s.officeXP&&s.level>1)d.officeXP=Math.pow(Number(s.level)-1,2)*1000;
+  if(!s.science||!Number.isFinite(d.science))d.science=0;
+  if(!s.dailyDate){d.dailyDate=dayKey();d.dailyStats=fresh().dailyStats}
+  return d;
+ }catch(e){return d}
 }
-function renderUpgrades(){
-$('upgradeList').innerHTML=upgradeData.map((u,i)=>{
-let count=state.upgrades[i],cost=Math.floor(u.base*Math.pow(1.65,count));
-return `<div class="item"><div class="item-head"><div><h3>${u.name}</h3><p>${u.desc}</p></div><span class="badge">x${count}</span></div>
-<div class="item-bottom"><div><b class="green">+${u.income}/сек</b><p class="muted">Стоимость: ${number(cost)} 🪙</p></div>
-<button class="btn" ${state.coins<cost?'disabled':''} onclick="buyUpgrade(${i})">Купить</button></div></div>`;
-}).join('');
+let state=load();
+function save(){state.lastSave=now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function fmt(n){n=Number(n)||0;if(n>=1e12)return (n/1e12).toFixed(2)+'T';if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e4)return Math.floor(n).toLocaleString('ru-RU');return n.toFixed(n<100?2:0).replace('.',',')}
+function cost(base,count,mult=1.55){return Math.floor(base*Math.pow(mult,count))}
+function totalServers(){return state.farm.reduce((a,x)=>a+x.count,0)}
+function levelFromXP(){return Math.max(1,Math.floor(Math.sqrt(Math.max(0,state.officeXP)/1000))+1)}
+function getMultiplier(){return (Date.now()<state.boostUntil?2:1)*(1+state.research.efficiency*.10)}
+function getUpgradeIncome(){let n=0;UPGRADES.forEach(u=>n+=state.upgrades[u.id]*u.power);return n*(1+state.research.gpu*.15)}
+function getFarmIncome(){return SERVER_DEFS.reduce((sum,s,i)=>sum+s.income*state.farm[i].count*state.farm[i].level,0)*(1+state.research.gpu*.15)}
+function getIncome(){return (getFarmIncome()+getUpgradeIncome())*getMultiplier()}
+function scienceRate(){return .05+state.buildings.lab*.10}
+function maxEnergy(){return 100+state.buildings.warehouse*20+state.research.battery*20}
+function tapPower(){return Math.max(1,Math.floor(1+state.level*.5+state.upgrades.cpu*2))}
+function addCoins(n){n=Math.max(0,n);state.coins+=n;state.earnedTotal+=n;state.officeXP+=n*.1;state.dailyStats.earned+=n;state.level=levelFromXP()}
+function addScience(n){state.science=Math.max(0,state.science+n)}
+function resetDailyIfNeeded(){if(state.dailyDate!==dayKey()){state.dailyDate=dayKey();state.dailyStats={clicks:0,earned:0,servers:0,upgrades:0};state.claimedDaily=[]}}
+function canPay(n){return state.coins>=n}
+function buyServer(i){let s=SERVER_DEFS[i],f=state.farm[i],price=cost(s.base,f.count);if(!canPay(price))return;state.coins-=price;f.count++;state.totalServersBought++;state.dailyStats.servers++;checkMilestones();render();save()}
+function upgradeServer(i){let s=SERVER_DEFS[i],f=state.farm[i];if(!f.count)return;let price=Math.floor(s.base*.8*Math.pow(f.level,1.8)*Math.max(1,f.count));if(!canPay(price))return;state.coins-=price;f.level++;state.upgradesBought++;state.dailyStats.upgrades++;render();save()}
+function buyBuilding(id){let b=BUILDINGS.find(x=>x.id===id),count=state.buildings[id],price=cost(b.base,count,1.7);if(!canPay(price))return;state.coins-=price;state.buildings[id]++;if(id==='warehouse')state.maxEnergy=maxEnergy();render();save()}
+function buyUpgrade(id){let u=UPGRADES.find(x=>x.id===id),price=cost(u.base,state.upgrades[id],1.65);if(!canPay(price))return;state.coins-=price;state.upgrades[id]++;state.upgradesBought++;state.dailyStats.upgrades++;render();save()}
+function buyResearch(id){let r=RESEARCH.find(x=>x.id===id),lv=state.research[id],price=Math.floor(r.base*Math.pow(2.1,lv));if(state.science<price)return;state.science-=price;state.research[id]++;if(id==='battery')state.maxEnergy=maxEnergy();render();save()}
+function buyAuto(){let price=5000;if(!canPay(price))return;state.coins-=price;state.autoUntil=now()+10*60*1000;render();save()}
+function dailyProgress(id){return state.dailyStats[id]||0}
+function bigProgress(c){if(c.type==='earned')return state.earnedTotal;if(c.type==='servers')return totalServers();if(c.type==='research')return Object.values(state.research).reduce((a,b)=>a+b,0);if(c.type==='lab')return state.buildings.lab;if(c.type==='level')return state.level;return 0}
+function claimDaily(id){let c=DAILY.find(x=>x.id===id);if(!c||state.claimedDaily.includes(id)||dailyProgress(id)<c.target)return;state.claimedDaily.push(id);addCoins(c.reward);addScience(c.science);render();save()}
+function claimBig(id){let c=BIG.find(x=>x.id===id);if(!c||state.claimedBig.includes(id)||bigProgress(c)<c.target)return;state.claimedBig.push(id);addCoins(c.reward);addScience(c.science);render();save()}
+function checkMilestones(){[1,5,10,25,50].forEach(n=>{let id='servers'+n;if(totalServers()>=n&&!state.claimedMilestones.includes(id)){state.claimedMilestones.push(id);addCoins(n*500);addScience(n*5)}})}
+function achievements(){
+ return [
+  {id:'earn100',name:'Первый заработок',desc:'Заработай 100 монет',ok:state.earnedTotal>=100,reward:100},
+  {id:'earn10k',name:'Бизнес пошёл',desc:'Заработай 10 000 монет',ok:state.earnedTotal>=10000,reward:1000},
+  {id:'tap500',name:'Кликер',desc:'Сделай 500 нажатий',ok:state.clicks>=500,reward:500},
+  {id:'servers10',name:'Серверный магнат',desc:'Владей 10 серверами',ok:totalServers()>=10,reward:1500},
+  {id:'research3',name:'Изобретатель',desc:'Изучи 3 уровня исследований',ok:Object.values(state.research).reduce((a,b)=>a+b,0)>=3,reward:1000}
+ ];
 }
-function farmBuyCost(i){return Math.floor(farmData[i].base*Math.pow(1.55,state.farm[i].count))}
-function farmUpgradeCost(i){let f=state.farm[i];return Math.floor(farmData[i].base*.8*Math.pow(f.level,1.8)*Math.max(1,f.count))}
-function buyFarmServer(i){
-let cost=farmBuyCost(i);if(state.coins<cost)return;
-state.coins-=cost;state.farm[i].count++;
-state.dailyContractStats.servers++;
-tg?.HapticFeedback?.notificationOccurred('success');
-popup('Сервер построен!',farmData[i].name+' добавлен в твою инфраструктуру.');
-render();save();
-}
-function upgradeFarmServer(i){
-let f=state.farm[i],cost=farmUpgradeCost(i);
-if(f.count<1||state.coins<cost)return;
-state.coins-=cost;f.level++;render();save();
-popup('Сервер улучшен!','Новый уровень: '+f.level);
-}
-function renderServerRoom(){
-let total=getFarmTotal(),room=$('farmRoom'),lvl=1;
-if(total>=3)lvl=2;if(total>=6)lvl=3;if(total>=10)lvl=4;if(total>=15)lvl=5;
-room.className='farm-room level-'+lvl;
-if(!total){$('rackGrid').innerHTML='<div class="room-empty">🔒 Серверная пуста.<br>Купи первый сервер.</div>';return}
-let racks=[];
-farmData.forEach((u,i)=>{for(let n=0;n<state.farm[i].count;n++)racks.push({u,f:state.farm[i]})});
-$('rackGrid').innerHTML=racks.slice(0,12).map((r,i)=>`
-<div class="rack ${r.u.style}">
-<div class="rack-top"><span>${r.u.icon}</span><span class="rack-lights"><i></i><i></i><i></i></span></div>
-<div class="rack-slots"><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div><div class="rack-slot"><b></b><i></i></div></div>
-<div class="rack-label">${r.u.name}</div><div class="rack-count">LVL ${r.f.level}</div></div>`).join('')+
-(total>12?`<div class="room-empty">+ ещё ${number(total-12)} серверов</div>`:'');
-}
-function renderFarm(){
-$('farmTotal').textContent=number(getFarmTotal());
-$('farmIncome').textContent=number(getFarmIncome());
-$('farmStatus').textContent=getFarmTotal()>0?'● ONLINE':'○ ОЖИДАНИЕ';
-renderServerRoom();
-$('farmShop').innerHTML=farmData.map((u,i)=>{
-let f=state.farm[i],bc=farmBuyCost(i),uc=farmUpgradeCost(i);
-return `<div class="farm-card"><div class="farm-card-top"><div class="farm-icon">${u.icon}</div>
-<div class="farm-card-info"><b>${u.name}</b><p>${u.desc}</p><span class="purple">УРОВЕНЬ ${f.level}</span></div><span class="badge">x${f.count}</span></div>
-<div class="item-bottom"><span class="muted">Доход: <b class="green">+${number(u.income*f.count*f.level)}/сек</b></span></div>
-<div class="farm-card-actions"><button class="btn" ${state.coins<bc?'disabled':''} onclick="buyFarmServer(${i})">Купить · ${number(bc)}</button>
-<button class="btn secondary" ${f.count<1||state.coins<uc?'disabled':''} onclick="upgradeFarmServer(${i})">Улучшить · ${number(uc)}</button></div></div>`;
-}).join('');
+function claimAchievement(id){let a=achievements().find(x=>x.id===id);if(!a||!a.ok||state.claimedAchievements.includes(id))return;state.claimedAchievements.push(id);addCoins(a.reward);render();save()}
+function dailyReward(){let day=Math.floor((now()-state.lastDaily)/86400000);if(state.lastDaily&&day<1)return;let streak=(state.dailyStreak%7)+1;let reward=streak*500;state.dailyStreak=streak;state.lastDaily=now();state.claimedDailyReward=dayKey();addCoins(reward);addScience(streak*5);render();save()}
+function h(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderServers(){
+ $('serverList').innerHTML=SERVER_DEFS.map((s,i)=>{let f=state.farm[i],price=cost(s.base,f.count),up=Math.floor(s.base*.8*Math.pow(f.level,1.8)*Math.max(1,f.count));return `<div class="item"><div class="row"><h3>${s.icon} ${s.name}</h3><span class="badge">x${f.count} · ур. ${f.level}</span></div><p>${s.desc}<br>Доход: <b class="good">${fmt(s.income*f.level)} ₵/сек</b> за сервер · всего ${fmt(s.income*f.level*f.count)} ₵/сек</p><div class="row"><span class="small">Цена: <b>${fmt(price)} ₵</b></span><button class="action" data-buy-server="${i}" ${state.coins<price?'disabled':''}>КУПИТЬ</button></div>${f.count?`<div class="row" style="margin-top:8px"><span class="small">Улучшить до ур. ${f.level+1}: ${fmt(up)} ₵</span><button class="action gold" data-up-server="${i}" ${state.coins<up?'disabled':''}>АПГРЕЙД</button></div>`:''}</div>`}).join('');
 }
 function renderBuildings(){
-$('buildingList').innerHTML=buildings.map(b=>{
-let count=state.buildings[b.id]||0,cost=getBuildingCost(b.id);
-return `<div class="building-card"><div class="row-between"><b>${b.name}</b><span class="badge">x${count}</span></div>
-<p class="muted">${b.desc}</p><div class="item-bottom"><span class="muted">Цена: ${number(cost)} 🪙</span>
-<button class="btn" ${state.coins<cost?'disabled':''} onclick="buyBuilding('${b.id}')">Построить</button></div></div>`;
-}).join('');
+ $('buildingList').innerHTML=BUILDINGS.map(b=>{let count=state.buildings[b.id],price=cost(b.base,count,1.7);return `<div class="item"><div class="row"><h3>${b.icon} ${b.name} <span class="badge">x${count}</span></h3></div><p>${b.desc}</p><div class="row"><span class="small">Цена: <b>${fmt(price)} ₵</b></span><button class="action" data-building="${b.id}" ${state.coins<price?'disabled':''}>ПОСТРОИТЬ</button></div></div>`}).join('');
+ $('upgradeList').innerHTML=UPGRADES.map(u=>{let lv=state.upgrades[u.id],price=cost(u.base,lv,1.65);return `<div class="item"><div class="row"><h3>${u.icon} ${u.name} <span class="badge">ур. ${lv}</span></h3></div><p>${u.desc} Сила: +${fmt(u.power)} ₵/сек за уровень.</p><div class="row"><span class="small">Цена: <b>${fmt(price)} ₵</b></span><button class="action" data-upgrade="${u.id}" ${state.coins<price?'disabled':''}>УЛУЧШИТЬ</button></div></div>`}).join('');
+ $('autoBox').innerHTML=`<div class="row"><div><b>🤖 Автоматический майнинг</b><p class="small">Работает 10 минут. Добавляет ${fmt(Math.max(1,tapPower()*(1+state.research.automation*.5)))} ₵/сек.</p></div><button class="action" data-auto ${state.coins<5000?'disabled':''}>5 000 ₵</button></div>${state.autoUntil>now()?`<p class="good small">Активен ещё ${Math.ceil((state.autoUntil-now())/60000)} мин.</p>`:''}`;
 }
-function buyBuilding(id){
-let b=buildings.find(x=>x.id===id),cost=getBuildingCost(id);
-if(!b||state.coins<cost)return;
-state.coins-=cost;state.buildings[id]++;
-if(id==='warehouse')state.maxEnergy+=20;
-state.dailyContractStats.buildings=(state.dailyContractStats.buildings||0)+1;
-popup('Здание построено!',b.name+' добавлено в империю.');
-render();save();
+function renderScience(){
+ $('scienceRate').textContent=scienceRate().toFixed(2)+' / сек';$('scienceBalance').textContent=fmt(state.science);
+ $('researchList').innerHTML=RESEARCH.map(r=>{let lv=state.research[r.id],price=Math.floor(r.base*Math.pow(2.1,lv));return `<div class="item"><div class="row"><h3>${r.icon} ${r.name}</h3><span class="badge">ур. ${lv}</span></div><p>${r.desc}</p><div class="row"><span class="small">Цена: <b>${fmt(price)} 🔬</b></span><button class="action" data-research="${r.id}" ${state.science<price?'disabled':''}>ИЗУЧИТЬ</button></div></div>`}).join('');
 }
-function researchCost(r){return Math.floor(r.base*Math.pow(2.1,state.research[r.id]||0))}
-function buyResearch(id){
-let r=researchData.find(x=>x.id===id);
-if(!r)return;
-let cost=researchCost(r);
-if(state.science<cost)return;
-state.science-=cost;state.research[id]=(state.research[id]||0)+1;
-if(id==='battery')state.maxEnergy+=20;
-popup('Исследование завершено!',r.name+' улучшено.');
-render();save();
+function renderTasks(){
+ $('dailyContracts').innerHTML=DAILY.map(c=>{let p=dailyProgress(c.id),claimed=state.claimedDaily.includes(c.id),done=p>=c.target;return `<div class="item"><div class="row"><h3>${c.name}</h3><span class="badge">${claimed?'ВЫПОЛНЕНО':done?'ГОТОВО':'В ПРОЦЕССЕ'}</span></div><p>${c.desc} · Награда: ${fmt(c.reward)} ₵ + ${c.science} 🔬</p><div class="progress"><i style="width:${Math.min(100,p/c.target*100)}%"></i></div><div class="row" style="margin-top:8px"><span class="small">${fmt(Math.min(p,c.target))} / ${fmt(c.target)}</span><button class="action green" data-claim-daily="${c.id}" ${!done||claimed?'disabled':''}>ЗАБРАТЬ</button></div></div>`}).join('');
+ $('bigContracts').innerHTML=BIG.map(c=>{let p=bigProgress(c),claimed=state.claimedBig.includes(c.id),done=p>=c.target;return `<div class="item"><div class="row"><h3>${c.name}</h3><span class="badge">${claimed?'ЗАВЕРШЁН':done?'ГОТОВО':'ЦЕЛЬ'}</span></div><p>${c.desc} · Награда: ${fmt(c.reward)} ₵ + ${c.science} 🔬</p><div class="progress"><i style="width:${Math.min(100,p/c.target*100)}%"></i></div><div class="row" style="margin-top:8px"><span class="small">${fmt(Math.min(p,c.target))} / ${fmt(c.target)}</span><button class="action gold" data-claim-big="${c.id}" ${!done||claimed?'disabled':''}>ЗАБРАТЬ</button></div></div>`}).join('');
+ $('achievements').innerHTML=achievements().map(a=>{let claimed=state.claimedAchievements.includes(a.id);return `<div class="item"><div class="row"><div><h3>🏆 ${a.name}</h3><p>${a.desc} · ${fmt(a.reward)} ₵</p></div><button class="action" data-achievement="${a.id}" ${!a.ok||claimed?'disabled':''}>${claimed?'ГОТОВО':'ЗАБРАТЬ'}</button></div></div>`}).join('');
+ let ready=!state.lastDaily||now()-state.lastDaily>=86400000;
+ $('dailyReward').innerHTML=`<div class="row"><div><h3>🎁 День ${state.dailyStreak%7+1} из 7</h3><p class="small">Награда: ${(state.dailyStreak%7+1)*500} ₵ + ${(state.dailyStreak%7+1)*5} 🔬</p></div><button class="action gold" id="dailyBtn" ${ready?'':'disabled'}>${ready?'ПОЛУЧИТЬ':'УЖЕ ПОЛУЧЕНО'}</button></div>`;
 }
-function renderResearch(){
-$('sciencePoints').textContent=number(state.science);
-$('scienceRate').textContent=getScienceRate().toFixed(2);
-$('researchList').innerHTML=researchData.map(r=>{
-let n=state.research[r.id]||0,cost=researchCost(r);
-return `<div class="research-card"><div class="row-between"><b>${r.name}</b><span class="badge">LVL ${n}</span></div>
-<p class="muted">${r.desc}</p><div class="item-bottom"><span class="purple">🧬 ${number(cost)} очков</span>
-<button class="btn purple-btn" ${state.science<cost?'disabled':''} onclick="buyResearch('${r.id}')">Изучить</button></div></div>`;
-}).join('');
-$('activeResearch').innerHTML=researchData.filter(r=>state.research[r.id]).map(r=>`<p>✓ ${r.name}: уровень ${state.research[r.id]}</p>`).join('')||'Пока нет открытых технологий.';
-}
-function questProgress(q){
-if(q.id==='servers')return getFarmTotal();
-if(q.id==='research')return researchCount();
-return q.field==='earnedTotal'?earnedTotal:state[q.field]||0;
-}
-function renderQuests(){
-$('questList').innerHTML=questData.map(q=>{
-let p=Math.min(q.goal,questProgress(q)),done=p>=q.goal,claimed=state.claimedQuests.includes(q.id);
-return `<div class="quest"><div class="row-between"><b>${q.name}</b><span class="badge">${claimed?'ГОТОВО':'+'+q.reward+' 🪙'}</span></div>
-<p class="muted">${number(p)} / ${number(q.goal)}</p><div class="progress"><div class="progress-fill" style="width:${p/q.goal*100}%"></div></div>
-<div class="item-bottom"><span class="muted">${done?'Задание выполнено':'Выполняй задание'}</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimQuest('${q.id}')">${claimed?'Получено':'Забрать'}</button></div></div>`;
-}).join('');
-}
-function claimQuest(id){
-let q=questData.find(x=>x.id===id);
-if(!q||state.claimedQuests.includes(id)||questProgress(q)<q.goal)return;
-state.claimedQuests.push(id);addCoins(q.reward);
-popup('Квест выполнен!','Получено '+q.reward+' монет.');render();save();
-}
-function achievementProgress(a){
-if(a.type==='earned')return earnedTotal;
-if(a.type==='clicks')return state.clicks;
-if(a.type==='servers')return getFarmTotal();
-if(a.type==='research')return researchCount();
-return 0;
-}
-function renderAchievements(){
-$('achievementList').innerHTML=achievements.map(a=>{
-let p=Math.min(a.goal,achievementProgress(a)),done=p>=a.goal,claimed=state.claimedAchievements.includes(a.id);
-return `<div class="achievement"><div class="row-between"><b>${a.name}</b><span class="badge">${claimed?'✓ ГОТОВО':'+'+a.reward+' 🪙'}</span></div>
-<p class="muted">${a.desc}</p><div class="progress"><div class="progress-fill" style="width:${p/a.goal*100}%"></div></div>
-<div class="item-bottom"><span class="muted">${number(p)} / ${number(a.goal)}</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimAchievement('${a.id}')">${claimed?'Получено':'Забрать'}</button></div></div>`;
-}).join('');
-}
-function claimAchievement(id){
-let a=achievements.find(x=>x.id===id);
-if(!a||state.claimedAchievements.includes(id)||achievementProgress(a)<a.goal)return;
-state.claimedAchievements.push(id);addCoins(a.reward);
-popup('Достижение получено!',a.name+' · +'+a.reward+' монет');
-render();save();
-}
-function missionProgress(id){
-if(id==='tap')return state.dailyMissionStats.clicks;
-if(id==='income')return state.dailyMissionStats.earned;
-if(id==='buy')return state.dailyMissionStats.upgrades;
-return 0;
-}
-function resetDailyMissions(){
-if(state.missionDate!==today()){
-state.missionDate=today();state.claimedMissions=[];
-state.dailyMissionStats={clicks:0,earned:0,upgrades:0};
-}
-}
-function renderMissions(){
-resetDailyMissions();
-$('dailyMissions').innerHTML=missions.map(m=>{
-let p=Math.min(m.goal,missionProgress(m.id)),done=p>=m.goal,claimed=state.claimedMissions.includes(m.id);
-return `<div class="quest"><div class="row-between"><b>${m.name}</b><span class="badge">+${m.reward}</span></div>
-<p class="muted">${number(p)} / ${number(m.goal)}</p><div class="progress"><div class="progress-fill" style="width:${p/m.goal*100}%"></div></div>
-<div class="item-bottom"><span class="muted">${claimed?'Получено':done?'Готово':'В процессе'}</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimMission('${m.id}')">Забрать</button></div></div>`;
-}).join('');
-}
-function claimMission(id){
-let m=missions.find(x=>x.id===id);
-if(!m||state.claimedMissions.includes(id)||missionProgress(id)<m.goal)return;
-state.claimedMissions.push(id);addCoins(m.reward);
-popup('Задание выполнено!','Получено '+m.reward+' монет.');
-render();save();
-}
-function resetDailyContracts(){
-if(state.contractDate!==today()){
-state.contractDate=today();
-state.claimedDailyContracts=[];
-state.dailyContractStats={clicks:0,earned:0,servers:0,upgrades:0,buildings:0};
-save();
-}
-}
-function contractProgress(c){
-switch(c.type){
-case 'clicks':return state.dailyContractStats.clicks;
-case 'earned':return state.dailyContractStats.earned;
-case 'servers':return state.dailyContractStats.servers;
-case 'upgrades':return state.dailyContractStats.upgrades;
-case 'buildings':return state.dailyContractStats.buildings||0;
-case 'science':return state.science;
-case 'earnedTotal':return earnedTotal;
-case 'research':return researchCount();
-case 'lab':return state.buildings.lab||0;
-case 'office':return officeLevel();
-default:return 0;
-}
-}
-function renderContracts(){
-resetDailyContracts();
-function makeCard(c,big){
-let progress=Math.min(c.goal,contractProgress(c));
-let done=progress>=c.goal;
-let claimed=(big?state.claimedBigContracts:state.claimedDailyContracts).includes(c.id);
-return `<div class="quest">
-<div class="row-between"><b>${c.name}</b><span class="contract-tag">${big?'БОЛЬШОЙ ЗАКАЗ':'ЕЖЕДНЕВНЫЙ'}</span></div>
-<p class="muted">${c.desc}</p><p class="muted">${number(progress)} / ${number(c.goal)}</p>
-<div class="progress"><div class="progress-fill" style="width:${progress/c.goal*100}%"></div></div>
-<div class="item-bottom"><span class="contract-reward">💰 ${number(c.coins)} · 🧬 ${number(c.science)}</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimContract('${c.id}',${big})">${claimed?'Получено':done?'Забрать':'В процессе'}</button></div></div>`;
-}
-$('dailyContracts').innerHTML=dailyContracts.map(c=>makeCard(c,false)).join('');
-$('bigContracts').innerHTML=bigContracts.map(c=>makeCard(c,true)).join('');
-}
-function claimContract(id,big){
-resetDailyContracts();
-let list=big?bigContracts:dailyContracts,c=list.find(x=>x.id===id);
-let claimed=big?state.claimedBigContracts:state.claimedDailyContracts;
-if(!c||claimed.includes(id)||contractProgress(c)<c.goal)return;
-claimed.push(id);addCoins(c.coins);state.science+=c.science;
-popup('Контракт выполнен!','+'+number(c.coins)+' монет и +'+number(c.science)+' научных очков.');
-render();save();
-}
-function renderMilestones(){
-$('milestones').innerHTML=milestones.map(m=>{
-let done=getFarmTotal()>=m.goal,claimed=state.claimedMilestones.includes(m.id);
-return `<div class="quest"><div class="row-between"><b>${m.name}</b><span class="badge">${claimed?'ПОЛУЧЕНО':'ЦЕЛЬ: '+m.goal}</span></div>
-<p class="muted">Награда: ${number(m.reward)} монет и ${number(m.science)} науки</p>
-<div class="progress"><div class="progress-fill" style="width:${Math.min(100,getFarmTotal()/m.goal*100)}%"></div></div>
-<div class="item-bottom"><span class="muted">${number(Math.min(getFarmTotal(),m.goal))} / ${m.goal} серверов</span>
-<button class="btn" ${!done||claimed?'disabled':''} onclick="claimMilestone('${m.id}')">${claimed?'Получено':done?'Забрать':'В процессе'}</button></div></div>`;
-}).join('');
-}
-function claimMilestone(id){
-let m=milestones.find(x=>x.id===id);
-if(!m||state.claimedMilestones.includes(id)||getFarmTotal()<m.goal)return;
-state.claimedMilestones.push(id);addCoins(m.reward);state.science+=m.science;
-popup('Награда за развитие!',m.name+': +'+number(m.reward)+' монет и +'+number(m.science)+' науки.');
-render();save();
-}
-function renderDaily(){
-let t=today(),claimed=state.lastDaily===t;
-$('dailyBtn').disabled=claimed;$('dailyBtn').textContent=claimed?'Уже получено':'Забрать награду';
-let rewards=[100,200,300,500,700,1000,2500];
-$('days').innerHTML=rewards.map((v,i)=>`<div class="day ${i<state.dailyStreak?'claimed':i===state.dailyStreak&&!claimed?'active':''}">${i+1}<br>${v}</div>`).join('');
-$('dailyTitle').textContent='День '+Math.min(state.dailyStreak+1,7)+' — Бонус за вход';
-}
-function claimDaily(){
-let t=today(),y=new Date(Date.now()-86400000);
-let yesterday=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
-if(state.lastDaily===t)return;
-state.dailyStreak=state.lastDaily===yesterday?(state.dailyStreak%7)+1:1;
-let reward=[100,200,300,500,700,1000,2500][state.dailyStreak-1];
-state.lastDaily=t;addCoins(reward);
-popup('Ежедневная награда!','День '+state.dailyStreak+': +'+reward+' монет.');
-render();save();
-}
-function renderShop(){
-$('shopList').innerHTML=shopItems.map(x=>`<div class="item"><h3>${x.name}</h3><p>${x.desc}</p>
-<div class="item-bottom"><b class="purple">⭐ ${x.price} Stars</b><button class="btn purple-btn" onclick="buyStars('${x.id}')">Купить</button></div></div>`).join('');
-}
-function buyStars(id){
-let item=shopItems.find(x=>x.id===id);if(!item)return;
-popup('Магазин в разработке','Реальные покупки через Telegram Stars будут активированы после подключения серверной оплаты. Сейчас списания не происходит.');
-}
-async function invite(){
-let user=tg?.initDataUnsafe?.user;
-let botUsername='YOUR_BOT_USERNAME';
-let link=`https://t.me/${botUsername}?startapp=ref_${user?.id||'demo'}`;
-try{if(navigator.share)await navigator.share({title:'Cyber Miner',text:'Создай свою IT-империю!',url:link});
-else if(navigator.clipboard){await navigator.clipboard.writeText(link);popup('Ссылка скопирована',link)}
-else popup('Реферальная ссылка',link)}catch(e){if(e.name!=='AbortError')popup('Реферальная ссылка',link)}
-$('refInfo').textContent=link;
-}
-function update(){
-let level=officeLevel(),next=xpForNext(),current=state.officeXP;
-state.level=level;state.income=getIncome();
-$('coins').textContent=number(state.coins);
-$('income').textContent=number(state.income);
-$('energyText').textContent=Math.floor(state.energy)+' / '+state.maxEnergy;
-$('energyFill').style.width=state.energy/state.maxEnergy*100+'%';
-$('level').textContent=level;$('officeBadge').textContent='LVL '+level;
-let previous=(level-1)*(level-1)*1000;
-$('officeProgress').style.width=next?Math.min(100,Math.max(0,(current-previous)/(next-previous)*100))+'%':'100%';
-$('officeText').textContent=level>=100?'Максимальный уровень компании':'Опыт компании: '+number(current);
-$('refCount').textContent=state.refCount;
-$('empireLevel').textContent=level;$('empireServers').textContent=getFarmTotal();
-$('empireIncome').textContent=number(state.income);
-$('empireEarned').textContent=number(earnedTotal);
-$('localScore').textContent=number(earnedTotal+getFarmTotal()*100+level*1000);
+function renderProfile(){
+ $('profile').innerHTML=`<div class="grid2"><div class="mini"><span>ВСЕГО ЗАРАБОТАНО</span><b>${fmt(state.earnedTotal)} ₵</b></div><div class="mini"><span>ВСЕГО КЛИКОВ</span><b>${fmt(state.clicks)}</b></div><div class="mini"><span>СЕРВЕРОВ</span><b>${totalServers()}</b></div><div class="mini"><span>ИССЛЕДОВАНИЙ</span><b>${Object.values(state.research).reduce((a,b)=>a+b,0)}</b></div><div class="mini"><span>ОФИС</span><b>Уровень ${state.level}</b></div><div class="mini"><span>НАУКА В СЕКУНДУ</span><b>${scienceRate().toFixed(2)}</b></div></div>`;
 }
 function render(){
-update();renderUpgrades();renderFarm();renderBuildings();renderResearch();
-renderQuests();renderAchievements();renderMissions();renderDaily();renderContracts();renderMilestones();renderShop();
+ state.maxEnergy=maxEnergy();state.energy=Math.min(state.maxEnergy,state.energy);
+ $('coins').textContent=fmt(state.coins)+' ₵';$('income').textContent='+'+fmt(getIncome()+(state.autoUntil>now()?tapPower()*(1+state.research.automation*.5):0))+' ₵/сек';
+ $('science').textContent=fmt(state.science)+' 🔬';$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;
+ $('serverCount').textContent=totalServers();$('level').textContent='Уровень '+state.level;$('xp').textContent=fmt(state.officeXP%1000)+' / 1000 XP';
+ $('levelbar').style.width=Math.min(100,(state.officeXP%1000)/10)+'%';$('tapPower').textContent='+'+fmt(tapPower())+' ₵';
+ $('serverRoom').innerHTML=Array.from({length:Math.min(12,Math.max(1,totalServers()))},(_,i)=>`<div class="serverbox"><i></i><i></i><i></i><i></i></div>`).join('');
+ $('farmStatus').textContent=state.autoUntil>now()?'AUTO ONLINE':'ONLINE';
+ renderServers();renderBuildings();renderScience();renderTasks();renderProfile();
 }
-function refreshVisible(){
-let active=document.querySelector('.page.active')?.id;
-if(active==='empire'){renderUpgrades();renderFarm();renderBuildings()}
-if(active==='research')renderResearch();
-if(active==='tasks'){renderQuests();renderAchievements();renderMissions();renderContracts();renderMilestones()}
+function tick(){
+ resetDailyIfNeeded();
+ let t=now(),dt=Math.min(5,Math.max(0,(t-(state.lastTick||t))/1000));state.lastTick=t;
+ if(dt>0){
+  addCoins(getIncome()*dt);
+  addScience(scienceRate()*dt);
+  state.energy=Math.min(maxEnergy(),state.energy+dt);
+  if(state.autoUntil>t)addCoins(tapPower()*(1+state.research.automation*.5)*dt);
+ }
+ if(Math.floor(t/1000)!==Math.floor((state.lastRender||0)/1000)){state.lastRender=t;render()}
+ if(t-(state.lastSave||0)>10000)save();
 }
-
-let offlineSeconds=Math.min(Math.max(0,(Date.now()-(state.lastSave||Date.now()))/1000),8*60*60);
-if(offlineSeconds>0){
-let offlineGain=(Number(state.income)||0)*offlineSeconds;
-if(offlineGain>0){state.coins+=offlineGain;earnedTotal+=offlineGain;state.officeXP+=offlineGain*.1}
-state.science+=getScienceRate()*offlineSeconds;
+function handleTap(){
+ if(state.energy<1)return;
+ state.energy-=1;state.clicks++;state.dailyStats.clicks++;addCoins(tapPower()*getMultiplier());render();save();
 }
-
-let startParam=tg?.initDataUnsafe?.start_param||'';
-if(startParam.startsWith('ref_')){
-/* Реферальная регистрация требует серверной проверки Telegram initData. */
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.page){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));return}
+ if(b.dataset.buyServer!==undefined)buyServer(+b.dataset.buyServer);
+ if(b.dataset.upServer!==undefined)upgradeServer(+b.dataset.upServer);
+ if(b.dataset.building)buyBuilding(b.dataset.building);
+ if(b.dataset.upgrade)buyUpgrade(b.dataset.upgrade);
+ if(b.dataset.research)buyResearch(b.dataset.research);
+ if(b.dataset.claimDaily)claimDaily(b.dataset.claimDaily);
+ if(b.dataset.claimBig)claimBig(b.dataset.claimBig);
+ if(b.dataset.achievement)claimAchievement(b.dataset.achievement);
+ if(b.hasAttribute('data-auto'))buyAuto();
+ if(b.id==='dailyBtn')dailyReward();
+});
+$('tap').addEventListener('click',handleTap);
+$('saveBtn').addEventListener('click',()=>{save();alert('Сохранение выполнено на этом устройстве.')});
+$('exportBtn').addEventListener('click',()=>{save();let blob=new Blob([JSON.stringify(state)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cyber-miner-save.json';a.click();URL.revokeObjectURL(url)});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let s=JSON.parse(await f.text());if(!s||typeof s!=='object'||!Array.isArray(s.farm))throw Error();localStorage.setItem(KEY,JSON.stringify(s));location.reload()}catch(err){alert('Файл сохранения не распознан.')}});
+function offlineProgress(){
+ let t=now(),last=Number(state.lastSave)||t,seconds=Math.min(8*3600,Math.max(0,(t-last)/1000));
+ if(seconds>5){let gain=getIncome()*seconds;state.coins+=gain;state.earnedTotal+=gain;state.officeXP+=gain*.1;state.science+=scienceRate()*seconds;state.level=levelFromXP()}
+ state.lastTick=t;state.lastSave=t;
 }
-
-render();
-if(offlineSeconds>60&&(state.income>0||getScienceRate()>0)){
-let gain=(Number(state.income)||0)*offlineSeconds;
-popup('Пока тебя не было','Инфраструктура заработала '+number(gain)+' монет. Получено '+number(getScienceRate()*offlineSeconds)+' науки.');
-}
-save();
-
-setInterval(()=>{
-let now=Date.now(),dt=Math.min((now-lastTick)/1000,5);lastTick=now;
-resetDailyContracts();resetDailyMissions();
-state.energy=Math.min(state.maxEnergy,state.energy+dt*(2+(state.buildings.warehouse||0)*.2));
-let mult=getMultiplier();
-if(state.income>0)addCoins(state.income*dt);
-if(now<state.autoUntil){
-let autoRate=1+(state.research.automation||0)*.5;
-addCoins(dt*autoRate*mult);
-}
-state.science+=getScienceRate()*dt;
-update();
-if(now-lastRender>5000){refreshVisible();lastRender=now}
-if(now-lastSave>5000){save();lastSave=now}
-},1000);
-
-window.addEventListener('pagehide',save);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+offlineProgress();resetDailyIfNeeded();checkMilestones();render();save();
+setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{state.lastTick=now();render()}});
+window.addEventListener('beforeunload',save);
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#080b18');Telegram.WebApp.setBackgroundColor('#080b18')}}catch(e){}
+})();
 </script>
 </body>
 </html>
