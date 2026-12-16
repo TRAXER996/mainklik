@@ -111,6 +111,7 @@ button{cursor:pointer}
     <input class="cloud-input" id="loginEmail" type="email" placeholder="Электронная почта" autocomplete="username" autocapitalize="off" spellcheck="false">
     <input class="cloud-input" id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password">
     <button class="btn" onclick="cloudLogin()">Войти в игру</button>
+    <button class="auth-link" onclick="cloudSendPasswordReset()">Забыли пароль?</button>
     <button class="auth-link" onclick="showAuthView('register')">Создать новый аккаунт</button>
     <div class="auth-note">🔒 Устройство запоминается автоматически. При следующем открытии вход не потребуется.</div>
     <div class="auth-status" id="authStatus">Войдите или зарегистрируйтесь.</div>
@@ -126,6 +127,16 @@ button{cursor:pointer}
     <button class="btn" onclick="cloudRegister()">Зарегистрироваться</button>
     <button class="auth-link" onclick="showAuthView('login')">← Вернуться ко входу</button>
     <div class="auth-status" id="registerStatus">Заполни все поля для создания аккаунта.</div>
+  </div>
+</div>
+<div class="auth-screen" id="resetPasswordScreen" hidden>
+  <div class="auth-card">
+    <div class="auth-logo">CYBER<span>MINER</span> <small style="font-size:10px;color:var(--purple)">2.2</small></div>
+    <p class="auth-sub">Установи новый пароль для своего игрового аккаунта.</p>
+    <input class="cloud-input" id="resetPassword" type="password" placeholder="Новый пароль (не менее 6 символов)" autocomplete="new-password">
+    <input class="cloud-input" id="resetPasswordConfirm" type="password" placeholder="Повтори новый пароль" autocomplete="new-password">
+    <button class="btn" onclick="cloudUpdatePassword()">Сохранить новый пароль</button>
+    <div class="auth-status" id="resetPasswordStatus">Введи новый пароль дважды.</div>
   </div>
 </div>
 <div class="app auth-hidden" id="gameApp">
@@ -503,10 +514,42 @@ if(authEl) authEl.textContent=message;
 function showAuthView(view){
 const login=document.getElementById('authScreen');
 const register=document.getElementById('registerScreen');
+const reset=document.getElementById('resetPasswordScreen');
 if(login) login.hidden=view!=='login';
 if(register) register.hidden=view!=='register';
-const status=document.getElementById(view==='register'?'registerStatus':'authStatus');
-if(status) status.textContent=view==='register'?'Заполни все поля для создания аккаунта.':'Войди в существующий аккаунт.';
+if(reset) reset.hidden=view!=='reset';
+const status=document.getElementById(view==='register'?'registerStatus':view==='reset'?'resetPasswordStatus':'authStatus');
+if(status) status.textContent=view==='register'?'Заполни все поля для создания аккаунта.':view==='reset'?'Введи новый пароль дважды.':'Войди в существующий аккаунт.';
+}
+
+async function cloudSendPasswordReset(){
+const email=(document.getElementById('loginEmail')?.value||'').trim();
+if(!email){setCloudStatus('Сначала введи email, затем нажми «Забыли пароль?»');return;}
+try{
+setCloudStatus('Отправляем письмо для восстановления...');
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+if(error) throw error;
+setCloudStatus('Письмо отправлено. Открой ссылку из самого свежего письма.');
+}catch(error){setCloudStatus('Ошибка восстановления: '+error.message);}
+}
+
+async function cloudUpdatePassword(){
+const password=document.getElementById('resetPassword')?.value||'';
+const confirm=document.getElementById('resetPasswordConfirm')?.value||'';
+const status=document.getElementById('resetPasswordStatus');
+if(password.length<6){if(status)status.textContent='Пароль должен содержать минимум 6 символов.';return;}
+if(password!==confirm){if(status)status.textContent='Пароли не совпадают.';return;}
+try{
+if(status)status.textContent='Сохраняем новый пароль...';
+const {data,error}=await supabaseClient.auth.updateUser({password});
+if(error) throw error;
+if(status)status.textContent='Пароль успешно изменён. Теперь войди в игру.';
+document.getElementById('resetPassword').value='';
+document.getElementById('resetPasswordConfirm').value='';
+await supabaseClient.auth.signOut();
+showAuthView('login');
+setCloudStatus('Пароль изменён. Войди с новым паролем.');
+}catch(error){if(status)status.textContent='Не удалось изменить пароль: '+error.message;}
 }
 
 function cloudShowActions(show){
@@ -713,7 +756,10 @@ setCloudStatus('Ошибка восстановления сессии: '+error.
 
 if(supabaseClient){
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==='SIGNED_IN' && session?.user){
+if(event==='PASSWORD_RECOVERY'){
+setTimeout(()=>showAuthView('reset'),0);
+}
+if(event==='SIGNED_IN' && session?.user && event!=='PASSWORD_RECOVERY'){
 setTimeout(()=>cloudActivate(session.user),0);
 }
 if(event==='SIGNED_OUT'){
