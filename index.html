@@ -89,10 +89,30 @@ button{cursor:pointer}
 .contract-tag{font-size:9px;color:var(--purple);background:#392456;padding:5px 7px;border-radius:7px}
 .cloud-input{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #31506e;background:#0b1427;color:white;user-select:text}
 .cloud-status{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
+ .auth-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#19284a,#080b18 70%)}
+.auth-card{width:100%;max-width:430px;background:linear-gradient(145deg,#141d34,#0d1325);border:1px solid #00f5ff55;border-radius:20px;padding:22px;box-shadow:0 0 35px #00f5ff18}
+.auth-logo{text-align:center;font-size:25px;font-weight:900;letter-spacing:1px;margin-bottom:8px}.auth-logo span{color:var(--cyan)}
+.auth-sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.5}
+.auth-screen .cloud-input{font-size:15px;margin-top:12px}
+.auth-screen .btn{width:100%;padding:13px;font-size:13px;margin-top:12px}
+.auth-screen .btn.secondary{margin-top:8px}
+.auth-status{min-height:20px;margin-top:14px;color:var(--muted);font-size:12px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.app.auth-hidden{display:none}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">CYBER<span>MINER</span> <small style="font-size:10px;color:var(--purple)">2.2</small></div>
+    <p class="auth-sub">Войди в аккаунт, чтобы продолжить игру и сохранять прогресс в облаке.</p>
+    <input class="cloud-input" id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email">
+    <input class="cloud-input" id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+    <button class="btn" onclick="cloudLogin()">Войти в игру</button>
+    <button class="btn secondary" onclick="cloudRegister()">Создать аккаунт</button>
+    <div class="auth-status" id="authStatus">Войдите или зарегистрируйтесь.</div>
+  </div>
+</div>
+<div class="app auth-hidden" id="gameApp">
 <header class="top">
 <div class="logo">CYBER<span>MINER</span> <small style="font-size:9px;color:var(--purple)">2.2</small></div>
 <div class="level">🏢 Офис <b id="level">1</b></div>
@@ -457,6 +477,8 @@ if(cloudReady && cloudUser) queueCloudSave();
 function setCloudStatus(message){
 const el=document.getElementById('cloudStatus');
 if(el) el.textContent=message;
+const authEl=document.getElementById('authStatus');
+if(authEl) authEl.textContent=message;
 }
 
 function cloudShowActions(show){
@@ -467,8 +489,8 @@ if(el) el.style.display=show?'block':'none';
 }
 
 function cloudGetCredentials(){
-const email=(document.getElementById('cloudEmail')?.value||'').trim();
-const password=document.getElementById('cloudPassword')?.value||'';
+const email=(document.getElementById('authEmail')?.value||document.getElementById('cloudEmail')?.value||'').trim();
+const password=document.getElementById('authPassword')?.value||document.getElementById('cloudPassword')?.value||'';
 if(!email || !password){
 setCloudStatus('Введите email и пароль.');
 return null;
@@ -518,6 +540,10 @@ async function cloudActivate(user){
 if(!user) return;
 cloudUser=user;
 cloudReady=false;
+const authScreen=document.getElementById('authScreen');
+if(authScreen) authScreen.style.display='none';
+const gameApp=document.getElementById('gameApp');
+if(gameApp) gameApp.classList.remove('auth-hidden');
 cloudShowActions(true);
 const emailEl=document.getElementById('cloudAccount');
 if(emailEl) emailEl.textContent='Аккаунт: '+user.email;
@@ -624,7 +650,11 @@ await supabaseClient.auth.signOut();
 cloudShowActions(false);
 const emailEl=document.getElementById('cloudAccount');
 if(emailEl) emailEl.textContent='';
-setCloudStatus('Вы вышли из облачного аккаунта. Локальная игра сохранена.');
+setCloudStatus('Вы вышли из аккаунта. Войдите, чтобы продолжить.');
+const gameApp=document.getElementById('gameApp');
+if(gameApp) gameApp.classList.add('auth-hidden');
+const authScreen=document.getElementById('authScreen');
+if(authScreen) authScreen.style.display='grid';
 }
 
 async function restoreCloudSession(){
