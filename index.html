@@ -104,6 +104,25 @@ button{cursor:pointer}
 </div>
 
 <section class="page active" id="mining">
+<div class="panel">
+<div class="section-title">☁️ Облачное сохранение</div>
+<p class="muted">Войди или зарегистрируйся, чтобы хранить прогресс в Supabase.</p>
+<input class="cloud-input" id="cloudEmail" type="email" placeholder="Электронная почта" autocomplete="email">
+<input class="cloud-input" id="cloudPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+<div class="grid2" style="margin-top:9px">
+<button class="btn" onclick="cloudRegister()">Регистрация</button>
+<button class="btn secondary" onclick="cloudLogin()">Войти</button>
+</div>
+<div class="cloud-status" id="cloudStatus">☁️ Не подключено</div>
+<div id="cloudActions" class="hidden">
+<div class="grid2" style="margin-top:10px">
+<button class="btn" onclick="cloudSaveNow()">Отправить в облако</button>
+<button class="btn secondary" onclick="cloudLoadNow()">Загрузить из облака</button>
+</div>
+<button class="btn secondary" style="width:100%;margin-top:8px" onclick="cloudLogout()">Выйти из аккаунта</button>
+</div>
+</div>
+
 <div class="panel center">
 <div class="badge">● CYBER CORE ONLINE</div>
 <div class="server-area">
