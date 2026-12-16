@@ -91,6 +91,9 @@ button{cursor:pointer}
 .cloud-status{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
  .auth-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#19284a,#080b18 70%)}
 .auth-card{width:100%;max-width:430px;background:linear-gradient(145deg,#141d34,#0d1325);border:1px solid #00f5ff55;border-radius:20px;padding:22px;box-shadow:0 0 35px #00f5ff18}
+.auth-screen[hidden]{display:none!important}
+.auth-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
+.auth-link{display:block;width:100%;border:0;background:transparent;color:var(--cyan);padding:13px 8px;font-size:12px;font-weight:700;cursor:pointer}
 .auth-logo{text-align:center;font-size:25px;font-weight:900;letter-spacing:1px;margin-bottom:8px}.auth-logo span{color:var(--cyan)}
 .auth-sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.5}
 .auth-screen .cloud-input{font-size:15px;margin-top:12px}
@@ -105,11 +108,24 @@ button{cursor:pointer}
   <div class="auth-card">
     <div class="auth-logo">CYBER<span>MINER</span> <small style="font-size:10px;color:var(--purple)">2.2</small></div>
     <p class="auth-sub">Войди в аккаунт, чтобы продолжить игру и сохранять прогресс в облаке.</p>
-    <input class="cloud-input" id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email">
-    <input class="cloud-input" id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+    <input class="cloud-input" id="loginEmail" type="email" placeholder="Электронная почта" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <input class="cloud-input" id="loginPassword" type="password" placeholder="Пароль" autocomplete="current-password">
     <button class="btn" onclick="cloudLogin()">Войти в игру</button>
-    <button class="btn secondary" onclick="cloudRegister()">Создать аккаунт</button>
+    <button class="auth-link" onclick="showAuthView('register')">Создать новый аккаунт</button>
+    <div class="auth-note">🔒 Устройство запоминается автоматически. При следующем открытии вход не потребуется.</div>
     <div class="auth-status" id="authStatus">Войдите или зарегистрируйтесь.</div>
+  </div>
+</div>
+<div class="auth-screen" id="registerScreen" hidden>
+  <div class="auth-card">
+    <div class="auth-logo">CYBER<span>MINER</span> <small style="font-size:10px;color:var(--purple)">2.2</small></div>
+    <p class="auth-sub">Создание нового игрового аккаунта</p>
+    <input class="cloud-input" id="registerEmail" type="email" placeholder="Электронная почта" autocomplete="email" autocapitalize="off" spellcheck="false">
+    <input class="cloud-input" id="registerPassword" type="password" placeholder="Придумай пароль (не менее 6 символов)" autocomplete="new-password">
+    <input class="cloud-input" id="registerPasswordConfirm" type="password" placeholder="Повтори пароль" autocomplete="new-password">
+    <button class="btn" onclick="cloudRegister()">Зарегистрироваться</button>
+    <button class="auth-link" onclick="showAuthView('login')">← Вернуться ко входу</button>
+    <div class="auth-status" id="registerStatus">Заполни все поля для создания аккаунта.</div>
   </div>
 </div>
 <div class="app auth-hidden" id="gameApp">
@@ -335,7 +351,9 @@ const SUPABASE_URL='https://gpeqodvgzpbkdulzijyb.supabase.co';
 const SUPABASE_KEY='sb_publishable_W5sU014GFnNzjacENdGt2g_Z8MkJAk9';
 let supabaseClient=null;
 try{
-if(window.supabase?.createClient)supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+if(window.supabase?.createClient)supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 }catch(e){console.error('Supabase init error',e)}
 let cloudUser=null,cloudReady=false,cloudSaving=false,cloudSaveTimer=null,cloudSessionChecked=false;
 
@@ -477,8 +495,18 @@ if(cloudReady && cloudUser) queueCloudSave();
 function setCloudStatus(message){
 const el=document.getElementById('cloudStatus');
 if(el) el.textContent=message;
-const authEl=document.getElementById('authStatus');
+const activeId=document.getElementById('registerScreen')?.hidden?'authStatus':'registerStatus';
+const authEl=document.getElementById(activeId);
 if(authEl) authEl.textContent=message;
+}
+
+function showAuthView(view){
+const login=document.getElementById('authScreen');
+const register=document.getElementById('registerScreen');
+if(login) login.hidden=view!=='login';
+if(register) register.hidden=view!=='register';
+const status=document.getElementById(view==='register'?'registerStatus':'authStatus');
+if(status) status.textContent=view==='register'?'Заполни все поля для создания аккаунта.':'Войди в существующий аккаунт.';
 }
 
 function cloudShowActions(show){
@@ -488,12 +516,24 @@ if(el) el.style.display=show?'block':'none';
 });
 }
 
-function cloudGetCredentials(){
-const email=(document.getElementById('authEmail')?.value||document.getElementById('cloudEmail')?.value||'').trim();
-const password=document.getElementById('authPassword')?.value||document.getElementById('cloudPassword')?.value||'';
+function cloudGetCredentials(mode='login'){
+const register=mode==='register';
+const email=(document.getElementById(register?'registerEmail':'loginEmail')?.value||document.getElementById('cloudEmail')?.value||'').trim();
+const password=document.getElementById(register?'registerPassword':'loginPassword')?.value||document.getElementById('cloudPassword')?.value||'';
 if(!email || !password){
 setCloudStatus('Введите email и пароль.');
 return null;
+}
+if(register){
+const confirm=document.getElementById('registerPasswordConfirm')?.value||'';
+if(password.length<6){
+setCloudStatus('Пароль должен содержать минимум 6 символов.');
+return null;
+}
+if(password!==confirm){
+setCloudStatus('Пароли не совпадают. Проверь оба поля.');
+return null;
+}
 }
 return {email,password};
 }
@@ -503,7 +543,7 @@ if(!supabaseClient){
 setCloudStatus('Ошибка подключения к облаку.');
 return;
 }
-const credentials=cloudGetCredentials();
+const credentials=cloudGetCredentials('register');
 if(!credentials) return;
 setCloudStatus('Создаём аккаунт...');
 try{
@@ -512,7 +552,8 @@ if(error) throw error;
 if(data.session){
 await cloudActivate(data.user);
 }else{
-setCloudStatus('Аккаунт создан. Подтвердите email и затем войдите.');
+setCloudStatus('Аккаунт создан. Подтверди email, затем вернись ко входу.');
+showAuthView('login');
 }
 }catch(error){
 setCloudStatus('Ошибка регистрации: '+error.message);
@@ -524,7 +565,7 @@ if(!supabaseClient){
 setCloudStatus('Ошибка подключения к облаку.');
 return;
 }
-const credentials=cloudGetCredentials();
+const credentials=cloudGetCredentials('login');
 if(!credentials) return;
 setCloudStatus('Выполняем вход...');
 try{
