@@ -552,8 +552,8 @@ if(error) throw error;
 if(data.session){
 await cloudActivate(data.user);
 }else{
-setCloudStatus('Аккаунт создан. Подтверди email, затем вернись ко входу.');
 showAuthView('login');
+setCloudStatus('Аккаунт создан. Подтверди email, затем войди в аккаунт.');
 }
 }catch(error){
 setCloudStatus('Ошибка регистрации: '+error.message);
